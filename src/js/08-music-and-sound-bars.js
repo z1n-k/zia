@@ -206,7 +206,7 @@
       glowSelectedTab();
       repaintSoundTabs();
     };
-    watchPrefs("zia.tabs.favicon-glow", onPref);
+    watchPrefs(["zia.tabs.favicon-glow", "zia.sound-bars.color"], onPref);
     glowSelectedTab();
   }
 
@@ -367,8 +367,12 @@
     }
   }
 
-  // A tab's bars take the site's own colours, as its glow does, and never the player's
-  // artwork: they switched between the two as the player came and went (Discord, 28 Nov)
+  // The colour of a tab's bars (zia.sound-bars.color): "glow", as its glow (the site's colours
+  // with the glow tinted, plain without); "artwork", the playing music's artwork's (Discord,
+  // 28 Nov: "the multicolor/liquid metal look"); or "plain"
+  const SOUND_BARS_COLOR_PREF = "zia.sound-bars.color";
+
+  // A site's own colours, the ones its glow takes
   function tabSiteColors(tab) {
     const url = tab.getAttribute("image") || "";
     const palette = faviconPaletteCache.get(url);
@@ -384,10 +388,36 @@
     return palette ? [palette[0], palette[1] || palette[0]] : null;
   }
 
+  // The artwork's colours, from the tab's player card: kept once known, so the bars don't go
+  // back to the site's as the card comes and goes (as they did before 2.122.16)
+  function tabArtworkColors(tab) {
+    const toolbar = document.getElementById("zen-media-controls-toolbar");
+    for (const element of toolbar?.querySelectorAll(".zen-media-card") || []) {
+      if (element.__ziaCard?.browser === tab.linkedBrowser && element.__ziaColors) {
+        tab.__ziaArtColors = element.__ziaColors;
+      }
+    }
+    return tab.__ziaArtColors ?? null;
+  }
+
+  function tabBarColors(tab) {
+    if (tab.hasAttribute("zen-essential")) {
+      return null;
+    }
+    const mode = Services.prefs.getStringPref(SOUND_BARS_COLOR_PREF, "glow");
+    if (mode === "artwork") {
+      // (the site's until the artwork's are known)
+      return tabArtworkColors(tab) || tabSiteColors(tab);
+    }
+    if (mode === "plain") {
+      return null;
+    }
+    return Services.prefs.getBoolPref("zia.tabs.favicon-glow", false) ? tabSiteColors(tab) : null;
+  }
+
   function applyTabSoundBars(tab) {
     const essential = tab.hasAttribute("zen-essential");
-    const tinted = !essential && Services.prefs.getBoolPref("zia.tabs.favicon-glow", false);
-    const colors = tinted ? tabSiteColors(tab) : null;
+    const colors = tabBarColors(tab);
     const key = `${colors ? colors.join("|") : plainBarInk()}|${essential}|${tab.hasAttribute("soundplaying")}|${tab.hasAttribute("muted")}|${soundBarsAlwaysMove()}`;
     if (tab.__ziaSoundKey === key) {
       return;

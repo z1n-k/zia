@@ -147,6 +147,34 @@
     ]
   },
   {
+    "type": "dropdown",
+    "label": "Colour of the sound bars",
+    "property": "zia.sound-bars.color",
+    "defaultValue": "glow",
+    "options": [
+      {
+        "label": "As the selected tab's glow",
+        "value": "glow"
+      },
+      {
+        "label": "The music's artwork",
+        "value": "artwork"
+      },
+      {
+        "label": "Plain",
+        "value": "plain"
+      }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zia.tabs.sound-bars",
+          "value": true
+        }
+      }
+    ]
+  },
+  {
     "type": "checkbox",
     "label": "Hold Cmd/Ctrl to number your tabs, and go to one by its number",
     "property": "zia.features.tab-numbers",
