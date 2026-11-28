@@ -25,7 +25,7 @@ import time
 REPO = os.path.expanduser("~/Sites/zia")
 OUT = os.path.expanduser("~/Library/Caches/zia-test/ci")
 EXECUTABLE = ("run.sh", "make-profile.sh", "ci/setup.sh", "ci/setup-windows.sh", "ci/run-ci.sh", "ci/remote.py")
-PASSED_ON = ("ZIA_PREFS", "ZIA_OFF", "ZIA_ATG", "ZIA_FLOW_TIMEOUT", "ZEN_TAG")
+PASSED_ON = ("ZIA_PREFS", "ZIA_OFF", "ZIA_ATG", "ZIA_FLOW_TIMEOUT", "ZEN_TAG", "ZIA_DISPLAY", "ZIA_DISPLAY_SCALING", "ZIA_FLOWS_DIR")
 
 
 def git(*args, cwd=REPO, env=None, input=None):
@@ -49,8 +49,10 @@ def main():
         # the checkout as it is now, saved or not, without its own copy of the harness
         git("read-tree", "HEAD", cwd=checkout, env=env)
         git("add", "-A", ".", cwd=checkout, env=env)
+        # (and without the checkout's other workflows: a test run starts only "Zen tests", so no
+        # Build check runs, or emails Olly, for a checkout that isn't meant to pass it)
         git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "tests/zen", ".zen-test",
-            ".github/workflows/zen-tests.yml", cwd=checkout, env=env)
+            ".github/workflows", cwd=checkout, env=env)
         # the harness as it is on disk in ~/Sites/zia (temporary flows included, unsaved or not)
         git("add", "-A", "-f", "tests/zen", cwd=REPO, env=env)
         # (this Mac keeps no file modes, core.fileMode false: the scripts made runnable again)

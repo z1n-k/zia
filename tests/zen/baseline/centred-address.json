@@ -5,8 +5,8 @@
   "off, nothing shifts": true,
   "opened, the bar opens": true
  },
- "closed": "-30px",
- "closedAgain": "-30px",
+ "closed": "-47px",
+ "closedAgain": "-47px",
  "fromLeft": {
   "open": true,
   "shift": "none"
@@ -15,7 +15,7 @@
  "offAgain": "none",
  "opened": {
   "open": true,
-  "shift": "-56px"
+  "shift": "-73px"
  },
  "ziaErrors": []
 }

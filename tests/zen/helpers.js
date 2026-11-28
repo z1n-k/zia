@@ -329,7 +329,10 @@ async function capture(name, area = null) {
   exe.initWithPath("/usr/sbin/screencapture");
   const process = Cc["@mozilla.org/process/util;1"].createInstance(Ci.nsIProcess);
   process.init(exe);
-  const rect = [mozInnerScreenX + box.x, mozInnerScreenY + box.y, box.width, box.height].map(Math.round).join(",");
+  // (in the screen's points: Zen's pixels per point differ from the screen's when a run sets
+  // layout.css.devPixelsPerPx, as the promo's does)
+  const toPoints = (window.devicePixelRatio || 1) / (window.desktopToDeviceScale || 1);
+  const rect = [mozInnerScreenX + box.x, mozInnerScreenY + box.y, box.width, box.height].map((v) => Math.round(v * toPoints)).join(",");
   process.run(true, ["-x", `-R${rect}`, `${out}/${name}.png`], 3);
   return process.exitValue === 0;
 }

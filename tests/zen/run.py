@@ -41,6 +41,8 @@ ROOT = os.path.expanduser("~/Library/Caches/zia-test")
 RUN = os.path.join(ROOT, "runs", str(os.getpid()))
 TEMPLATE = os.path.join(RUN, "template")
 PROFILES = os.path.join(RUN, "profiles")
+# (ZIA_FLOWS_DIR=promo: the promo's shots, kept apart so the suite never runs them)
+FLOWS = os.path.join(HERE, os.environ.get("ZIA_FLOWS_DIR") or "flows")
 BASELINE = os.path.join(HERE, "baseline")  # one file per flow, beside its flows/<flow>.js
 # (what this checkout's last run saw: each checkout keeps its own)
 LATEST = os.path.join(ROOT, "latest-" + hashlib.sha1(HERE.encode()).hexdigest()[:8] + ".json")
@@ -93,7 +95,7 @@ def run_flow(name, helpers, utils, headless):
     profile = os.path.join(PROFILES, name)
     shutil.rmtree(profile, ignore_errors=True)
     shutil.copytree(TEMPLATE, profile, symlinks=True)
-    body = open(os.path.join(HERE, "flows", name + ".js")).read()
+    body = open(os.path.join(FLOWS, name + ".js")).read()
     uses = [open(os.path.join(HERE, used)).read() for used in re.findall(r"^// uses: (\S+)$", body, re.M)]
     script = "\n".join([
         f"const ZIA_OFF = {'true' if ZIA_OFF else 'false'};",
@@ -167,7 +169,7 @@ def main(args):
     warm_template(headless)
     helpers = open(os.path.join(HERE, "helpers.js")).read()
     utils = event_utils()
-    flows = sorted(f[:-3] for f in os.listdir(os.path.join(HERE, "flows")) if f.endswith(".js"))
+    flows = sorted(f[:-3] for f in os.listdir(FLOWS) if f.endswith(".js"))
     flows = [f for f in flows if not only or any(o in f for o in only)]
     baseline = {f[:-5]: json.load(open(os.path.join(BASELINE, f))) for f in os.listdir(BASELINE) if f.endswith(".json")}
     results, failed = {}, []

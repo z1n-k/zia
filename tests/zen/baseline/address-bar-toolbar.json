@@ -12,9 +12,9 @@
  },
  "closed": {
   "bar": [
-   426,
+   455,
    11,
-   800,
+   775,
    31
   ],
   "hasTitle": "true",
@@ -24,9 +24,9 @@
  },
  "opened": {
   "bar": [
-   411,
+   440,
    2,
-   810,
+   785,
    252
   ],
   "focused": true,
@@ -39,13 +39,13 @@
    20
   ],
   "value": "localhost:PORT/page",
-  "width": "799.566650390625px"
+  "width": "775.2999877929688px"
  },
  "typed": {
   "bar": [
-   411,
+   440,
    2,
-   810,
+   785,
    138
   ],
   "bottomGap": 8,
@@ -58,7 +58,7 @@
    "history: Lavender Notes"
   ],
   "scrolls": true,
-  "textGap": "5.816680908203125px",
+  "textGap": "5.816650390625px",
   "textOff": -10,
   "value": "lavender"
  },

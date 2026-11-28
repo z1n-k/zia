@@ -77,6 +77,8 @@ class Zen:
     def run(self, script, *args, timeout=60):
         """Runs an async script in the browser window: it ends by calling the last argument."""
         self.command("WebDriver:SetTimeouts", {"script": timeout * 1000})
+        # (the socket waits as long as the script may: a long filming run otherwise ended at 120s)
+        self.sock.settimeout(timeout + 30)
         reply = self.command("WebDriver:ExecuteAsyncScript", {"script": script, "args": list(args)})
         return reply.get("value")
 

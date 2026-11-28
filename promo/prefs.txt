@@ -1,0 +1,6 @@
+user_pref("layout.css.devPixelsPerPx", "1.5");
+user_pref("zen.view.use-single-toolbar", false);
+user_pref("cookiebanners.service.mode", 2);
+user_pref("cookiebanners.service.mode.privateBrowsing", 2);
+user_pref("cookiebanners.ui.desktop.enabled", false);
+user_pref("browser.chrome.toolbar_tips", false);

@@ -21,6 +21,24 @@ if command -v powershell.exe >/dev/null 2>&1; then
   powershell.exe -NoProfile -Command "(New-Object -ComObject Shell.Application).MinimizeAll()" || true
   sleep 1
 fi
+# (ZIA_DISPLAY: the Mac's screen set before Zen starts, for sharper captures: "WxH" for a
+# resolution displayplacer lists, or "list" to only record what it offers, in captures/display.txt)
+if [ -n "${ZIA_DISPLAY:-}" ] && [ "$(uname)" = Darwin ]; then
+  mkdir -p "$HOME/Library/Caches/zia-test/out"
+  dlog="$HOME/Library/Caches/zia-test/out/display.txt"
+  HOMEBREW_NO_AUTO_UPDATE=1 brew install -q displayplacer > "$dlog" 2>&1
+  displayplacer list >> "$dlog" 2>&1
+  # (the Dock out of the way, for captures that run to the screen's foot)
+  defaults write com.apple.dock autohide -bool true
+  defaults write com.apple.dock autohide-delay -float 1000
+  killall Dock 2>/dev/null || true
+  if [ "$ZIA_DISPLAY" != list ]; then
+    id=$(displayplacer list | sed -n 's/^Persistent screen id: //p' | head -n 1)
+    displayplacer "id:$id res:$ZIA_DISPLAY scaling:${ZIA_DISPLAY_SCALING:-off}" >> "$dlog" 2>&1 || true
+    sleep 2
+    system_profiler SPDisplaysDataType >> "$dlog" 2>&1
+  fi
+fi
 cd "$here"
 # shellcheck disable=SC2086
 ./run.sh $ARGS $FLOWS > "$out/run.txt" 2>&1
