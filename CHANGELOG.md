@@ -4,6 +4,14 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.18] — 2026-11-28
+
+### Added
+
+- Sound bars can take the music's artwork colours again, kept once known so they don't switch
+  back and forth: Settings, Sine, Zia, "Colour of the sound bars" (as the selected tab's glow, the
+  music's artwork, or plain).
+
 ## [2.122.17] — 2026-11-28
 
 ### Changed

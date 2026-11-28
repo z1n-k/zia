@@ -83,6 +83,7 @@
     "zia.cards.page-picture": ["Page pictures", "A picture of the tab's page at the top of its hover card."],
     "zia.folders.tint-card": ["Folder-coloured cards", "A coloured folder's hover card takes its colour."],
     "zia.tabs.sound-bars": ["Sound bars", "On playing tabs. Off: Zen's speaker."],
+    "zia.sound-bars.color": ["Sound bars' colour", "As the glow, the music's artwork, or plain."],
     "zia.sound-bars.always-move": ["Always animate sound bars", "Even when your system asks for less motion."],
     "zia.features.tab-numbers": ["Tab numbers", "Hold Cmd/Ctrl (or Option/Alt) to number your tabs, then type one to go to it."],
     "zia.tab-numbers.key": ["Key to hold", "Option/Alt leaves Cmd/Ctrl and a number to Zen."],
