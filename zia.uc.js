@@ -4308,16 +4308,37 @@
     return palette ? [palette[0], palette[1] || palette[0]] : null;
   }
 
-  // The artwork's colours, from the tab's player card: kept once known, so the bars don't go
-  // back to the site's as the card comes and goes (as they did before 2.122.16)
+  // The playing music's artwork colours, read from the tab's own media (its title, artist and
+  // artwork, as the page gives them): Zen shows the player card only for a tab you've left, and
+  // reading them off the card left the bars in the site's colours (YouTube's red) while you were
+  // on the tab (Discord, 29 Nov). Kept with the artwork they came from, so a new track recolours.
   function tabArtworkColors(tab) {
-    const toolbar = document.getElementById("zen-media-controls-toolbar");
-    for (const element of toolbar?.querySelectorAll(".zen-media-card") || []) {
-      if (element.__ziaCard?.browser === tab.linkedBrowser && element.__ziaColors) {
-        tab.__ziaArtColors = element.__ziaColors;
-      }
+    let url = "";
+    try {
+      url = bestArtwork(tab.linkedBrowser?.browsingContext?.mediaController?.getMetadata?.()?.artwork);
+    } catch (err) {
+      // (no metadata yet)
     }
-    return tab.__ziaArtColors ?? null;
+    // (the card's, when the page gives none of its own)
+    if (!url) {
+      const toolbar = document.getElementById("zen-media-controls-toolbar");
+      for (const element of toolbar?.querySelectorAll(".zen-media-card") || []) {
+        if (element.__ziaCard?.browser === tab.linkedBrowser && element.__ziaColors) {
+          return element.__ziaColors;
+        }
+      }
+      return tab.__ziaArt?.colors ?? null;
+    }
+    if (tab.__ziaArt?.url !== url) {
+      tab.__ziaArt = { url, colors: tab.__ziaArt?.colors ?? null };
+      cachedArtColors(url).then((colors) => {
+        if (tab.__ziaArt?.url === url) {
+          tab.__ziaArt.colors = colors;
+          paintTabSoundBars(tab);
+        }
+      }, () => {});
+    }
+    return tab.__ziaArt.colors;
   }
 
   function tabBarColors(tab) {
@@ -4326,8 +4347,8 @@
     }
     const mode = Services.prefs.getStringPref(SOUND_BARS_COLOR_PREF, "glow");
     if (mode === "artwork") {
-      // (the site's until the artwork's are known)
-      return tabArtworkColors(tab) || tabSiteColors(tab);
+      // (plain until the artwork's are read, never the site's colour first)
+      return tabArtworkColors(tab);
     }
     if (mode === "plain") {
       return null;
@@ -4349,6 +4370,12 @@
   }
 
   function ensureTabSound(tab) {
+    // (a new track's artwork recolours the bars, with the artwork setting)
+    const controller = tab.linkedBrowser?.browsingContext?.mediaController;
+    if (controller && tab.__ziaMetaWatched !== controller) {
+      tab.__ziaMetaWatched = controller;
+      controller.addEventListener?.("metadatachange", () => paintTabSoundBars(tab));
+    }
     if (tab.querySelector(".zia-tab-sound")) {
       return;
     }
@@ -17765,6 +17792,8 @@
     }
     // beside the page, the panel's own sides give the room
     setStyle(doc.documentElement, "--zia-panel-inset", root.hasAttribute("zia-panels-beside") ? "0px" : null);
+    // light in a light space, as the tabs are (its text and menus were white and dark there, #631)
+    doc.documentElement.toggleAttribute("zia-light", root.hasAttribute("zia-light"));
     // the highlights' shape: the space name's own pill
     const label = document.getElementById("zia-space-label");
     if (label) {
@@ -17994,6 +18023,8 @@
     watchPrefs(SIDEBAR_PANELS_PREF, markPlain);
     // each panel's page loads into the same #sidebar browser
     document.getElementById("sidebar")?.addEventListener("load", style, true);
+    // (and again as a space turns light or dark)
+    new MutationObserver(style).observe(root, { attributes: true, attributeFilter: ["zia-light"] });
     safely("placeSidebarPanel", placeSidebarPanel);
   }
 

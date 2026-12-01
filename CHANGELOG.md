@@ -4,6 +4,25 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The music card's previous, play/pause and next buttons sit in the middle of the card, with
+  picture-in-picture at its start and close at its end (thanks Akii).
+- Sound bars in "The music's artwork" colours take them from the playing page itself, so they're
+  right while you're on the tab, not only once its card shows, and stay plain rather than the site's
+  colour until they're read.
+
+### Fixed
+
+- A long folder name ends in "…" with its arrow whole beside it, centred on the text (#625).
+- Compact mode with the top toolbar kept up: the essentials no longer sit right under the
+  sidebar's top edge on Windows (#628).
+- A site's pop-up dialog on Windows keeps Windows' own small corners (#630).
+- Bookmarks, History and other side panels in a light space: the title, close button, search field
+  and right-click menus are light, not white on white (#631).
+
 ## [2.122.18] — 2026-11-28
 
 ### Added

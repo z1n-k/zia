@@ -5085,15 +5085,30 @@ zen-workspace arrowscrollbox::part(scrollbox) {
     }
   }
 
-  /* the sound bars stay at the title's end; play/pause sits between previous and next, as in
-     Zen, so opening the card never moves it from under the pointer */
+  /* the sound bars stay at the title's end. Previous, play/pause and next sit in the middle
+     of the card, picture-in-picture at its start and close at its end (Discord, 29 Nov: they
+     were all at the end, play off centre). The three share the row's whole width, each
+     centred and set off by its margins, so play/pause is the card's centre */
   .zen-media-mute-button { grid-column: 7; grid-row: 1; }
-  .zen-media-previoustrack-button { grid-column: 3; grid-row: 3; }
-  .zen-media-playpause-button { grid-column: 4; grid-row: 3; }
-  .zen-media-nexttrack-button { grid-column: 5; grid-row: 3; }
+  .zen-media-card {
+    --zia-media-transport-step: 44px;
+  }
+  .zen-media-previoustrack-button,
+  .zen-media-playpause-button,
+  .zen-media-nexttrack-button {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .zen-media-card .zen-media-previoustrack-button.toolbarbutton-1 {
+    margin-inline-end: calc(2 * var(--zia-media-transport-step)) !important;
+  }
+  .zen-media-card .zen-media-nexttrack-button.toolbarbutton-1 {
+    margin-inline-start: calc(2 * var(--zia-media-transport-step)) !important;
+  }
   /* Zen hides it unless the page has exactly one video; it picks the main video anyway */
-  .zen-media-pip-button { grid-column: 6; grid-row: 3; display: flex !important; }
-  .zen-media-close-button { grid-column: 7; grid-row: 3; }
+  .zen-media-pip-button { grid-column: 1; grid-row: 3; justify-self: start; display: flex !important; }
+  .zen-media-close-button { grid-column: 7; grid-row: 3; justify-self: end; }
 
   :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-media-close-button) {
     max-height: 0 !important;
@@ -8344,6 +8359,23 @@ zen-folder .tab-reset-button {
 
   & #sidebar {
     background: transparent !important;
+  }
+}
+
+/* In a light space, light: dark text and close, light menus (#631: the title and close were
+   white on the light background, and right-clicks brought dark menus) */
+:root[zia-light]:not([zia-panels-plain]) {
+  & #sidebar-box {
+    color: rgba(0, 0, 0, 0.88) !important;
+    color-scheme: light !important;
+  }
+
+  &[zia-space-colored="true"] #sidebar-title {
+    color: color-mix(in srgb, var(--zen-primary-color, black) var(--zia-space-name-tint), black) !important;
+  }
+
+  & #sidebar-close {
+    fill: var(--zia-panel-close-fill, rgb(0, 0, 0)) !important;
   }
 }
 

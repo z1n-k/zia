@@ -119,6 +119,23 @@
   }
 }
 
+/* In a light space, light: dark text and close, light menus (#631: the title and close were
+   white on the light background, and right-clicks brought dark menus) */
+:root[zia-light]:not([zia-panels-plain]) {
+  & #sidebar-box {
+    color: rgba(0, 0, 0, 0.88) !important;
+    color-scheme: light !important;
+  }
+
+  &[zia-space-colored="true"] #sidebar-title {
+    color: color-mix(in srgb, var(--zen-primary-color, black) var(--zia-space-name-tint), black) !important;
+  }
+
+  & #sidebar-close {
+    fill: var(--zia-panel-close-fill, rgb(0, 0, 0)) !important;
+  }
+}
+
 /* Beside the page: no panel of its own, just the window's background
    (and its space colour and blur) as the tab sidebar has, full height
    from the card's top to its bottom */
