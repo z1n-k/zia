@@ -17,10 +17,13 @@
 
 /* With the toolbar staying up beside it, the flyout sidebar's top row lines up with the
    toolbar's buttons: the sidebar floats half a card gap down (below), and the row came out
-   that much lower than the back and reload buttons (thanks sapphired) */
+   that much lower than the back and reload buttons (thanks sapphired). Only while the row holds
+   something to line up, as Zen has it: without buttons or window buttons (Windows, its window
+   buttons in the toolbar) Zen folds the row away, and the pull-up brought the essentials up
+   close under the sidebar's top edge (#628) */
 @media not -moz-pref("zen.view.compact.hide-toolbar") {
   @media not -moz-pref("zia.compact.hide-toolbar") {
-    :root[zen-compact-mode="true"]:not([zen-single-toolbar="true"]) #titlebar > #zen-sidebar-top-buttons {
+    :root[zen-compact-mode="true"]:not([zen-single-toolbar="true"]) #titlebar > #zen-sidebar-top-buttons:has(#zen-sidebar-top-buttons-customization-target > *:not(#zen-sidebar-top-buttons-separator), .titlebar-buttonbox-container) {
       margin-block-start: calc(var(--zia-top-row-space) - 8px + var(--zia-card-top-gap) - 6px - max(var(--zia-card-gap), 6px) / 2) !important;
     }
   }

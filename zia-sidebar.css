@@ -23,6 +23,26 @@
   --zia-quiet: rgba(255, 255, 255, 0.55);
 }
 
+/* In a light space (the window says so, zia-light): dark text, light menus and fields */
+:root[zia-light] {
+  color-scheme: light !important;
+  color: rgba(0, 0, 0, 0.88) !important;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent !important;
+  --zia-row-hover: var(--zia-row-hover-bg, rgba(0, 0, 0, 0.06));
+  --zia-quiet: rgba(0, 0, 0, 0.5);
+}
+
+:root[zia-light] :is(#search-box, .tabsFilter) {
+  --input-text-background-color: rgba(0, 0, 0, 0.05);
+  --input-background-color: rgba(0, 0, 0, 0.05);
+  --input-text-color: rgba(0, 0, 0, 0.88);
+}
+
+:root[zia-light] :is(#search-box, .tabsFilter):is(:hover, :focus-within) {
+  --input-text-background-color: rgba(0, 0, 0, 0.07);
+  --input-background-color: rgba(0, 0, 0, 0.07);
+}
+
 body {
   background: transparent !important;
 }

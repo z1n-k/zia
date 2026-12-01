@@ -184,11 +184,13 @@
    circular, but for its squircles (--zia-squircle): those have to beat
    this rule, so they're !important, with a selector at least as specific
    (an id, two classes, or :root and a class). Menus, panels and dialogs
-   keep Zen's curve, because their radii are stretched for it. */
+   keep Zen's curve, because their radii are stretched for it: a site's prompt
+   in its tab too (.dialogBox), whose 41px Windows corner came out a huge
+   round one (#630). */
 :root,
-:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *),
-:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *)::before,
-:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *)::after {
+:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *, .dialogBox),
+:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *, .dialogBox)::before,
+:root *:not(menupopup, menupopup *, panel, panel *, dialog, dialog *, .dialogBox)::after {
   corner-shape: round !important;
 }
 
@@ -2741,14 +2743,23 @@ zen-split-fake-tab {
       text-align: start !important;
       overflow: hidden;
       text-overflow: ellipsis;
+      /* The arrow sits in the name's own end padding, centred on its box: inline after the
+         text, a long name's ellipsis cut it down or away, and it rode a pixel or two off the
+         text's middle (#625). The name is as wide as its text, up to the row. */
+      position: relative;
+      flex: 0 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      margin-inline-end: auto !important;
+      padding-inline-end: 18px !important;
 
       &::after {
         content: "";
-        display: inline-block;
+        position: absolute;
+        inset-inline-end: 0;
+        top: calc(50% - 7px);
         width: 14px;
         height: 14px;
-        margin-inline-start: 4px;
-        vertical-align: -2px;
         opacity: var(--zia-folder-mark-opacity);
         /* (drawn in the text's colour as a stroke, not a filled square cut to shape by a
            mask: turned to point right, at a scale that makes it a part pixel wide, as on
@@ -5074,15 +5085,30 @@ zen-workspace arrowscrollbox::part(scrollbox) {
     }
   }
 
-  /* the sound bars stay at the title's end; play/pause sits between previous and next, as in
-     Zen, so opening the card never moves it from under the pointer */
+  /* the sound bars stay at the title's end. Previous, play/pause and next sit in the middle
+     of the card, picture-in-picture at its start and close at its end (Discord, 29 Nov: they
+     were all at the end, play off centre). The three share the row's whole width, each
+     centred and set off by its margins, so play/pause is the card's centre */
   .zen-media-mute-button { grid-column: 7; grid-row: 1; }
-  .zen-media-previoustrack-button { grid-column: 3; grid-row: 3; }
-  .zen-media-playpause-button { grid-column: 4; grid-row: 3; }
-  .zen-media-nexttrack-button { grid-column: 5; grid-row: 3; }
+  .zen-media-card {
+    --zia-media-transport-step: 44px;
+  }
+  .zen-media-previoustrack-button,
+  .zen-media-playpause-button,
+  .zen-media-nexttrack-button {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .zen-media-card .zen-media-previoustrack-button.toolbarbutton-1 {
+    margin-inline-end: calc(2 * var(--zia-media-transport-step)) !important;
+  }
+  .zen-media-card .zen-media-nexttrack-button.toolbarbutton-1 {
+    margin-inline-start: calc(2 * var(--zia-media-transport-step)) !important;
+  }
   /* Zen hides it unless the page has exactly one video; it picks the main video anyway */
-  .zen-media-pip-button { grid-column: 6; grid-row: 3; display: flex !important; }
-  .zen-media-close-button { grid-column: 7; grid-row: 3; }
+  .zen-media-pip-button { grid-column: 1; grid-row: 3; justify-self: start; display: flex !important; }
+  .zen-media-close-button { grid-column: 7; grid-row: 3; justify-self: end; }
 
   :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-media-close-button) {
     max-height: 0 !important;
@@ -6767,10 +6793,13 @@ findbar {
 
 /* With the toolbar staying up beside it, the flyout sidebar's top row lines up with the
    toolbar's buttons: the sidebar floats half a card gap down (below), and the row came out
-   that much lower than the back and reload buttons (thanks sapphired) */
+   that much lower than the back and reload buttons (thanks sapphired). Only while the row holds
+   something to line up, as Zen has it: without buttons or window buttons (Windows, its window
+   buttons in the toolbar) Zen folds the row away, and the pull-up brought the essentials up
+   close under the sidebar's top edge (#628) */
 @media not -moz-pref("zen.view.compact.hide-toolbar") {
   @media not -moz-pref("zia.compact.hide-toolbar") {
-    :root[zen-compact-mode="true"]:not([zen-single-toolbar="true"]) #titlebar > #zen-sidebar-top-buttons {
+    :root[zen-compact-mode="true"]:not([zen-single-toolbar="true"]) #titlebar > #zen-sidebar-top-buttons:has(#zen-sidebar-top-buttons-customization-target > *:not(#zen-sidebar-top-buttons-separator), .titlebar-buttonbox-container) {
       margin-block-start: calc(var(--zia-top-row-space) - 8px + var(--zia-card-top-gap) - 6px - max(var(--zia-card-gap), 6px) / 2) !important;
     }
   }
@@ -8330,6 +8359,23 @@ zen-folder .tab-reset-button {
 
   & #sidebar {
     background: transparent !important;
+  }
+}
+
+/* In a light space, light: dark text and close, light menus (#631: the title and close were
+   white on the light background, and right-clicks brought dark menus) */
+:root[zia-light]:not([zia-panels-plain]) {
+  & #sidebar-box {
+    color: rgba(0, 0, 0, 0.88) !important;
+    color-scheme: light !important;
+  }
+
+  &[zia-space-colored="true"] #sidebar-title {
+    color: color-mix(in srgb, var(--zen-primary-color, black) var(--zia-space-name-tint), black) !important;
+  }
+
+  & #sidebar-close {
+    fill: var(--zia-panel-close-fill, rgb(0, 0, 0)) !important;
   }
 }
 

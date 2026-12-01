@@ -144,6 +144,8 @@
     }
     // beside the page, the panel's own sides give the room
     setStyle(doc.documentElement, "--zia-panel-inset", root.hasAttribute("zia-panels-beside") ? "0px" : null);
+    // light in a light space, as the tabs are (its text and menus were white and dark there, #631)
+    doc.documentElement.toggleAttribute("zia-light", root.hasAttribute("zia-light"));
     // the highlights' shape: the space name's own pill
     const label = document.getElementById("zia-space-label");
     if (label) {
@@ -373,6 +375,8 @@
     watchPrefs(SIDEBAR_PANELS_PREF, markPlain);
     // each panel's page loads into the same #sidebar browser
     document.getElementById("sidebar")?.addEventListener("load", style, true);
+    // (and again as a space turns light or dark)
+    new MutationObserver(style).observe(root, { attributes: true, attributeFilter: ["zia-light"] });
     safely("placeSidebarPanel", placeSidebarPanel);
   }
 
