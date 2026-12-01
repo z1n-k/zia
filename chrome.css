@@ -2757,7 +2757,9 @@ zen-split-fake-tab {
         content: "";
         position: absolute;
         inset-inline-end: 0;
-        top: calc(50% - 7px);
+        /* (a little below the line's middle: centred on its box, it sat above the middle of
+           lowercase letters, which most names are; #625) */
+        top: calc(50% - 6px);
         width: 14px;
         height: 14px;
         opacity: var(--zia-folder-mark-opacity);

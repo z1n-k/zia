@@ -4,6 +4,12 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.20] — 2026-12-01
+
+### Fixed
+
+- A folder's arrow sits level with the middle of its name's letters, not a little above (#625).
+
 ## [2.122.19] — 2026-12-01
 
 ### Changed
