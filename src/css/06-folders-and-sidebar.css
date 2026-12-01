@@ -106,14 +106,23 @@
       text-align: start !important;
       overflow: hidden;
       text-overflow: ellipsis;
+      /* The arrow sits in the name's own end padding, centred on its box: inline after the
+         text, a long name's ellipsis cut it down or away, and it rode a pixel or two off the
+         text's middle (#625). The name is as wide as its text, up to the row. */
+      position: relative;
+      flex: 0 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      margin-inline-end: auto !important;
+      padding-inline-end: 18px !important;
 
       &::after {
         content: "";
-        display: inline-block;
+        position: absolute;
+        inset-inline-end: 0;
+        top: calc(50% - 7px);
         width: 14px;
         height: 14px;
-        margin-inline-start: 4px;
-        vertical-align: -2px;
         opacity: var(--zia-folder-mark-opacity);
         /* (drawn in the text's colour as a stroke, not a filled square cut to shape by a
            mask: turned to point right, at a scale that makes it a part pixel wide, as on
