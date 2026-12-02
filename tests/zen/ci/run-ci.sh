@@ -9,6 +9,8 @@ out="$HOME/zia-ci-out"
 mkdir -p "$out" "$HOME/Library/Caches/zia-test/out"
 FLOWS="" ARGS=""
 [ -f "$cfg" ] && { set -a; . "$cfg"; set +a; }
+# (ZIA_ATG as a path inside the harness, e.g. tests/zen/tmp-atg, sent with it: made whole here)
+case "${ZIA_ATG:-}" in ""|/*) ;; *) ZIA_ATG="$(cd "$here/../.." && pwd)/$ZIA_ATG"; export ZIA_ATG ;; esac
 # (dark and with motion, as the Mac the baselines were recorded on: GitHub's Macs run light
 # with Reduce motion on; a ZIA_PREFS
 # setting of its own comes after, so it wins)
