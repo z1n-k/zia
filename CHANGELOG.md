@@ -4,6 +4,13 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.21] — 2026-12-02
+
+### Fixed
+
+- On a narrow sidebar, the music card's buttons share the row evenly instead of previous and next
+  running into picture-in-picture and close, and picture-in-picture lines up with the artwork (#634).
+
 ## [2.122.20] — 2026-12-01
 
 ### Fixed
