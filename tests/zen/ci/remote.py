@@ -29,8 +29,13 @@ PASSED_ON = ("ZIA_PREFS", "ZIA_OFF", "ZIA_ATG", "ZIA_FLOW_TIMEOUT", "ZEN_TAG", "
 
 
 def git(*args, cwd=REPO, env=None, input=None):
-    return subprocess.run(["git", *args], cwd=cwd, env=env, input=input, check=True,
-                          capture_output=True, text=True).stdout.strip()
+    # (input as bytes: text mode on Windows writes CR LF for each newline, and the run's
+    # settings came out as FLOWS='' plus a carriage return, a flow name that matched
+    # nothing: 0/0 passed)
+    data = input.encode() if isinstance(input, str) else input
+    out = subprocess.run(["git", *args], cwd=cwd, env=env, input=data, check=True,
+                         capture_output=True).stdout
+    return out.decode().strip()
 
 
 def main():
