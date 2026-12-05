@@ -4,6 +4,13 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The music card's song title uses the whole width up to the sound bars, so long titles show more
+  before they fade out (#639).
+
 ## [2.122.21] — 2026-12-02
 
 ### Fixed

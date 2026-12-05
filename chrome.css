@@ -4964,6 +4964,10 @@ zen-workspace arrowscrollbox::part(scrollbox) {
     grid-column: 2 / 7;
     grid-row: 1;
     min-width: 0;
+    /* its whole area, up to the sound bars (Zen sizes it 26px short of it, and long titles
+       were cut off with room to spare: #639) */
+    width: auto !important;
+    justify-self: stretch;
     padding-inline: 8px 4px;
     justify-content: center;
     gap: 2px;
