@@ -10,10 +10,9 @@
     document.documentElement?.getAttribute("zen-little-window") === "true" ||
     !!window._zenStartupLittleWindow;
 
-  // Little Zen is another browser window. Leave it entirely to that mod.
-  if (isLittleZenWindow()) {
-    return;
-  }
+  // Little Zen (a small window of its own, in Zen since 1.25b) gets only the toolbar in the
+  // site's colour (#640, start() in 29-start): the rest of Zia is the main window's sidebar,
+  // tabs and page card, which it doesn't have (#490).
   window.__ziaLoaded = true;
 
   const root = document.documentElement;

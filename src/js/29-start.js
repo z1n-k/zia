@@ -241,8 +241,68 @@
     soon();
   }
 
+  // Little Zen: the toolbar above its page takes the site's colour, as the main window's does
+  // (#640), read as the page loads, on a tab switch and as it scrolls; nothing else of Zia's
+  function startLittleZen() {
+    const { STATE_STOP, STATE_IS_WINDOW } = Ci.nsIWebProgressListener;
+    const { LOCATION_CHANGE_SAME_DOCUMENT, LOCATION_CHANGE_ERROR_PAGE } = Ci.nsIWebProgressListener;
+    gBrowser.tabContainer.addEventListener("TabSelect", () => {
+      snapColorForTab(gBrowser.selectedBrowser);
+      scheduleColor(60);
+      scheduleColor(400);
+    });
+    gBrowser.addTabsProgressListener({
+      onStateChange(browser, webProgress, request, stateFlags) {
+        if (!webProgress.isTopLevel || !(stateFlags & STATE_IS_WINDOW) || browser !== gBrowser.selectedBrowser) {
+          return;
+        }
+        if (stateFlags & STATE_STOP) {
+          if (isErrorPage(browser)) {
+            showColor(ERROR_PAGE_COLOR);
+          } else {
+            for (const ms of [50, 800, 2000, 4500]) {
+              scheduleColor(ms);
+            }
+          }
+        }
+      },
+      onLocationChange(browser, webProgress, request, location, flags) {
+        if (!webProgress.isTopLevel) {
+          return;
+        }
+        if (flags & LOCATION_CHANGE_ERROR_PAGE) {
+          errorBrowsers.add(browser);
+        } else if (!(flags & LOCATION_CHANGE_SAME_DOCUMENT)) {
+          errorBrowsers.delete(browser);
+          scrollPositions.delete(browser);
+        }
+        if (browser !== gBrowser.selectedBrowser) {
+          return;
+        }
+        if (flags & LOCATION_CHANGE_ERROR_PAGE) {
+          showColor(ERROR_PAGE_COLOR);
+        } else if (flags & LOCATION_CHANGE_SAME_DOCUMENT) {
+          scheduleColor(150);
+        } else {
+          const known = rememberedSiteColor(browser);
+          if (known) {
+            applyColor(known);
+          }
+        }
+      },
+    });
+    safely("registerScrollActor", registerScrollActor);
+    safely("watchScrollInput", watchScrollInput);
+    safely("watchColorDrift", watchColorDrift);
+    snapColorForTab(gBrowser.selectedBrowser);
+    for (const ms of [50, 800, 2000]) {
+      scheduleColor(ms);
+    }
+  }
+
   function start() {
     if (isLittleZenWindow()) {
+      safely("startLittleZen", startLittleZen);
       return;
     }
     const urlbar = gURLBar.textbox || document.getElementById("urlbar");

@@ -346,6 +346,20 @@
   }
 }
 
+/* Little Zen (Zen's small window): its toolbar above the page takes the site's colour, as the
+   main window's does (#640); the window keeps Zen's own layout. Not its address-bar-only form,
+   which has no page under it */
+:root[zen-little-window="true"]:not([zen-little-window-urlbar-only]):not([inDOMFullscreen="true"]) {
+  & :is(#zen-appcontent-navbar-wrapper, #zen-appcontent-navbar-container) {
+    background-color: var(--zia-site-bg, var(--zia-fallback-bg)) !important;
+    transition: background-color var(--zia-color-fade) ease !important;
+  }
+
+  &[zia-color-snap="true"] :is(#zen-appcontent-navbar-wrapper, #zen-appcontent-navbar-container) {
+    transition: none !important;
+  }
+}
+
 /* Windows: no gap after the window buttons at the toolbar's end, so close
    sits in the window's corner, as in Windows itself (the gap stays with the
    buttons hidden, or dimming instead) */

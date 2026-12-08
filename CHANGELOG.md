@@ -6,6 +6,11 @@ Every release of Zia, newest first. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Little Zen (Zen's small window) gets Zia's toolbar in the site's colour, blending into the page
+  as in the main window (#640).
+
 ### Fixed
 
 - Dragging a tab starts straight away with many tabs open: Zia no longer restyles the whole tab
