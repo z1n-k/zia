@@ -10,6 +10,8 @@ Every release of Zia, newest first. The format follows
 
 - The music card's song title uses the whole width up to the sound bars, so long titles show more
   before they fade out (#639).
+- A folder's "Unload active in this folder" button sits right beside its close button at the end
+  of the row, not in the middle of it (#642).
 
 ## [2.122.21] — 2026-12-02
 
