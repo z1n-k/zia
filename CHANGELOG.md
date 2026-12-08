@@ -8,6 +8,8 @@ Every release of Zia, newest first. The format follows
 
 ### Fixed
 
+- Dragging a tab starts straight away with many tabs open: Zia no longer restyles the whole tab
+  list as the drag begins, which held the tab back on Windows (#623).
 - The music card's song title uses the whole width up to the sound bars, so long titles show more
   before they fade out (#639).
 - A folder's "Unload active in this folder" button sits right beside its close button at the end
