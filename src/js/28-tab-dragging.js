@@ -2095,8 +2095,6 @@
           pitch = best;
         }
       }
-      document.documentElement.setAttribute("zia-dragging-tab", "true");
-      muteZenHaptics(true);
 
       // a split's row narrows into a folder as a tab does, by its box
       const bg = folder ? null : split ? split.querySelector(":scope > .tab-group-container") : bgOf(target);
@@ -2105,7 +2103,6 @@
         const style = node ? getComputedStyle(node) : null;
         return { start: parseFloat(style?.marginInlineStart) || 0, end: parseFloat(style?.marginInlineEnd) || 0 };
       };
-      unclipAround(moving);
       noLanding();
       drag = {
         split,
@@ -2135,13 +2132,33 @@
         space: window.gZenWorkspaces?.activeWorkspace,
       };
       lastDy = 0;
-      lendOut(split || (folder ? null : target));
-      for (const row of rows) {
-        if (row.node === moving || (folder && folder.contains(row.node))) {
-          continue;
+      // What changes the sidebar's look waits till Zen has started its own drag: Zen measures
+      // the sidebar as it does, and paid there to restyle and lay out everything Zia had just
+      // changed (the flag on the whole window, the list let out of its box), so the tab
+      // lifted late on Windows with many tabs (#623). Right after Zen's handler (the event's
+      // way back up), or the next moment if Zen stops it on the way.
+      const started = drag;
+      let applied = false;
+      const apply = () => {
+        if (applied || drag !== started) {
+          return;
         }
-        place(row.node, 0, false);
+        applied = true;
+        window.removeEventListener("dragstart", apply);
+        unclipAround(moving);
+        document.documentElement.setAttribute("zia-dragging-tab", "true");
+        muteZenHaptics(true);
+        lendOut(split || (folder ? null : target));
+      };
+      if (event?.type === "dragstart") {
+        window.addEventListener("dragstart", apply);
+        setTimeout(apply, 0);
+      } else {
+        apply();
       }
+      // (the other rows are styled only once they first move aside: every row given its
+      // place at 0 here restyled the whole list as the drag began, inside Zen's own layout
+      // at the start of the drag, and the tab lifted late on Windows with many tabs, #623)
     };
 
     window.addEventListener(

@@ -346,6 +346,20 @@
   }
 }
 
+/* Little Zen (Zen's small window): its toolbar above the page takes the site's colour, as the
+   main window's does (#640); the window keeps Zen's own layout. Not its address-bar-only form,
+   which has no page under it */
+:root[zen-little-window="true"]:not([zen-little-window-urlbar-only]):not([inDOMFullscreen="true"]) {
+  & :is(#zen-appcontent-navbar-wrapper, #zen-appcontent-navbar-container) {
+    background-color: var(--zia-site-bg, var(--zia-fallback-bg)) !important;
+    transition: background-color var(--zia-color-fade) ease !important;
+  }
+
+  &[zia-color-snap="true"] :is(#zen-appcontent-navbar-wrapper, #zen-appcontent-navbar-container) {
+    transition: none !important;
+  }
+}
+
 /* Windows: no gap after the window buttons at the toolbar's end, so close
    sits in the window's corner, as in Windows itself (the gap stays with the
    buttons hidden, or dimming instead) */
@@ -3305,6 +3319,18 @@ zen-folder > .tab-group-label-container > .zia-folder-close {
   margin-inline-start: auto;
 }
 
+/* A folder holding an open tab shows Zen's "Unload active in this folder" (-) before the x:
+   the pair sits together at the row's end (the name's end margin and the x's own both took
+   half the free space, leaving the - in the middle of the row; #642) */
+zen-folder > .tab-group-label-container > .tab-reset-button {
+  margin-inline-start: auto !important;
+  flex-shrink: 0;
+}
+
+zen-folder > .tab-group-label-container > .tab-reset-button ~ .zia-folder-close {
+  margin-inline-start: 0;
+}
+
 zen-folder > .tab-group-label-container:hover > .zia-folder-close,
 zen-folder[zia-hover-held] > .tab-group-label-container > .zia-folder-close {
   display: flex;
@@ -4964,6 +4990,10 @@ zen-workspace arrowscrollbox::part(scrollbox) {
     grid-column: 2 / 7;
     grid-row: 1;
     min-width: 0;
+    /* its whole area, up to the sound bars (Zen sizes it 26px short of it, and long titles
+       were cut off with room to spare: #639) */
+    width: auto !important;
+    justify-self: stretch;
     padding-inline: 8px 4px;
     justify-content: center;
     gap: 2px;

@@ -4,6 +4,22 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.22] — 2026-12-08
+
+### Added
+
+- Little Zen (Zen's small window) gets Zia's toolbar in the site's colour, blending into the page
+  as in the main window (#640).
+
+### Fixed
+
+- Dragging a tab starts straight away with many tabs open: Zia no longer restyles the whole tab
+  list as the drag begins, which held the tab back on Windows (#623).
+- The music card's song title uses the whole width up to the sound bars, so long titles show more
+  before they fade out (#639).
+- A folder's "Unload active in this folder" button sits right beside its close button at the end
+  of the row, not in the middle of it (#642).
+
 ## [2.122.21] — 2026-12-02
 
 ### Fixed

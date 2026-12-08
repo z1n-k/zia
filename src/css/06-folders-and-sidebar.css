@@ -668,6 +668,18 @@ zen-folder > .tab-group-label-container > .zia-folder-close {
   margin-inline-start: auto;
 }
 
+/* A folder holding an open tab shows Zen's "Unload active in this folder" (-) before the x:
+   the pair sits together at the row's end (the name's end margin and the x's own both took
+   half the free space, leaving the - in the middle of the row; #642) */
+zen-folder > .tab-group-label-container > .tab-reset-button {
+  margin-inline-start: auto !important;
+  flex-shrink: 0;
+}
+
+zen-folder > .tab-group-label-container > .tab-reset-button ~ .zia-folder-close {
+  margin-inline-start: 0;
+}
+
 zen-folder > .tab-group-label-container:hover > .zia-folder-close,
 zen-folder[zia-hover-held] > .tab-group-label-container > .zia-folder-close {
   display: flex;

@@ -10,10 +10,9 @@
     document.documentElement?.getAttribute("zen-little-window") === "true" ||
     !!window._zenStartupLittleWindow;
 
-  // Little Zen is another browser window. Leave it entirely to that mod.
-  if (isLittleZenWindow()) {
-    return;
-  }
+  // Little Zen (a small window of its own, in Zen since 1.25b) gets only the toolbar in the
+  // site's colour (#640, start() in 29-start): the rest of Zia is the main window's sidebar,
+  // tabs and page card, which it doesn't have (#490).
   window.__ziaLoaded = true;
 
   const root = document.documentElement;
@@ -14317,8 +14316,6 @@
           pitch = best;
         }
       }
-      document.documentElement.setAttribute("zia-dragging-tab", "true");
-      muteZenHaptics(true);
 
       // a split's row narrows into a folder as a tab does, by its box
       const bg = folder ? null : split ? split.querySelector(":scope > .tab-group-container") : bgOf(target);
@@ -14327,7 +14324,6 @@
         const style = node ? getComputedStyle(node) : null;
         return { start: parseFloat(style?.marginInlineStart) || 0, end: parseFloat(style?.marginInlineEnd) || 0 };
       };
-      unclipAround(moving);
       noLanding();
       drag = {
         split,
@@ -14357,13 +14353,33 @@
         space: window.gZenWorkspaces?.activeWorkspace,
       };
       lastDy = 0;
-      lendOut(split || (folder ? null : target));
-      for (const row of rows) {
-        if (row.node === moving || (folder && folder.contains(row.node))) {
-          continue;
+      // What changes the sidebar's look waits till Zen has started its own drag: Zen measures
+      // the sidebar as it does, and paid there to restyle and lay out everything Zia had just
+      // changed (the flag on the whole window, the list let out of its box), so the tab
+      // lifted late on Windows with many tabs (#623). Right after Zen's handler (the event's
+      // way back up), or the next moment if Zen stops it on the way.
+      const started = drag;
+      let applied = false;
+      const apply = () => {
+        if (applied || drag !== started) {
+          return;
         }
-        place(row.node, 0, false);
+        applied = true;
+        window.removeEventListener("dragstart", apply);
+        unclipAround(moving);
+        document.documentElement.setAttribute("zia-dragging-tab", "true");
+        muteZenHaptics(true);
+        lendOut(split || (folder ? null : target));
+      };
+      if (event?.type === "dragstart") {
+        window.addEventListener("dragstart", apply);
+        setTimeout(apply, 0);
+      } else {
+        apply();
       }
+      // (the other rows are styled only once they first move aside: every row given its
+      // place at 0 here restyled the whole list as the drag began, inside Zen's own layout
+      // at the start of the drag, and the tab lifted late on Windows with many tabs, #623)
     };
 
     window.addEventListener(
@@ -23710,8 +23726,68 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     soon();
   }
 
+  // Little Zen: the toolbar above its page takes the site's colour, as the main window's does
+  // (#640), read as the page loads, on a tab switch and as it scrolls; nothing else of Zia's
+  function startLittleZen() {
+    const { STATE_STOP, STATE_IS_WINDOW } = Ci.nsIWebProgressListener;
+    const { LOCATION_CHANGE_SAME_DOCUMENT, LOCATION_CHANGE_ERROR_PAGE } = Ci.nsIWebProgressListener;
+    gBrowser.tabContainer.addEventListener("TabSelect", () => {
+      snapColorForTab(gBrowser.selectedBrowser);
+      scheduleColor(60);
+      scheduleColor(400);
+    });
+    gBrowser.addTabsProgressListener({
+      onStateChange(browser, webProgress, request, stateFlags) {
+        if (!webProgress.isTopLevel || !(stateFlags & STATE_IS_WINDOW) || browser !== gBrowser.selectedBrowser) {
+          return;
+        }
+        if (stateFlags & STATE_STOP) {
+          if (isErrorPage(browser)) {
+            showColor(ERROR_PAGE_COLOR);
+          } else {
+            for (const ms of [50, 800, 2000, 4500]) {
+              scheduleColor(ms);
+            }
+          }
+        }
+      },
+      onLocationChange(browser, webProgress, request, location, flags) {
+        if (!webProgress.isTopLevel) {
+          return;
+        }
+        if (flags & LOCATION_CHANGE_ERROR_PAGE) {
+          errorBrowsers.add(browser);
+        } else if (!(flags & LOCATION_CHANGE_SAME_DOCUMENT)) {
+          errorBrowsers.delete(browser);
+          scrollPositions.delete(browser);
+        }
+        if (browser !== gBrowser.selectedBrowser) {
+          return;
+        }
+        if (flags & LOCATION_CHANGE_ERROR_PAGE) {
+          showColor(ERROR_PAGE_COLOR);
+        } else if (flags & LOCATION_CHANGE_SAME_DOCUMENT) {
+          scheduleColor(150);
+        } else {
+          const known = rememberedSiteColor(browser);
+          if (known) {
+            applyColor(known);
+          }
+        }
+      },
+    });
+    safely("registerScrollActor", registerScrollActor);
+    safely("watchScrollInput", watchScrollInput);
+    safely("watchColorDrift", watchColorDrift);
+    snapColorForTab(gBrowser.selectedBrowser);
+    for (const ms of [50, 800, 2000]) {
+      scheduleColor(ms);
+    }
+  }
+
   function start() {
     if (isLittleZenWindow()) {
+      safely("startLittleZen", startLittleZen);
       return;
     }
     const urlbar = gURLBar.textbox || document.getElementById("urlbar");
