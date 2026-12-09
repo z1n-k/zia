@@ -6834,6 +6834,7 @@
       Services.prefs.setBoolPref(FIREFOX_FOR_ZIA[zia][0], Services.prefs.getBoolPref(zia));
     });
     set("zia.urlbar.zia-look", true);
+    set("zia.folders.zia-look", true);
     set("zia.glass", false);
     // 2.95.11's "Zen's own address bar" is now "Zia's address bar", the other
     // way round, as the other options are: anyone who'd turned Zen's on
@@ -22751,6 +22752,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.sidebar.text-size": ["Sidebar text size", ""],
     "zia.sidebar.space-label": ["Space name and icon", "Where the open space's name and icon show. Hidden, or the icon only, the spaces at the foot of the sidebar keep their icons."],
     "zia.spaces.collapse-icons": ["Space switcher as dots", "The spaces at the foot of the sidebar show as dots, with the open space's icon. Each icon shows as you point at it."],
+    "zia.folders.zia-look": ["Zia folders", "Off: Zen's own."],
     "zia.folders.bounce": ["Springy folders", "Folders open and close with a spring."],
     "zia.folders.tint-when-open": ["Folder colour on hover only", "Coloured folders show their colour when hovered or open."],
     "zia.features.icon-picker": ["Icon picker", "For folders and spaces, with 5,166 icons."],

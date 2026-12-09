@@ -9,395 +9,397 @@
   display: none;
 }
 
-:is(zen-folder, tab-group:not([split-view-group])) > .tab-group-label-container .tab-group-folder-icon:not(:has(.icon image:not([href=""]))),
-:is(zen-folder, tab-group:not([split-view-group]))[zia-icon-on-folder] > .tab-group-label-container .tab-group-folder-icon {
-  background-color: transparent !important;
-  mask: none !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
+/* (off with Zen's own folders, zia.folders.zia-look) */
+@media -moz-pref("zia.folders.zia-look") {
+  :is(zen-folder, tab-group:not([split-view-group])) > .tab-group-label-container .tab-group-folder-icon:not(:has(.icon image:not([href=""]))),
+  :is(zen-folder, tab-group:not([split-view-group]))[zia-icon-on-folder] > .tab-group-label-container .tab-group-folder-icon {
+    background-color: transparent !important;
+    mask: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
 
-  & > svg {
-    display: none !important;
+    & > svg {
+      display: none !important;
+    }
+
+    & > .zia-fi {
+      --fi-accent: var(--zia-folder-swatch, var(--zia-group-swatch, var(--zen-primary-color, #5ab9f5)));
+      --fi-spring: cubic-bezier(0.34, 1.5, 0.6, 1);
+      --fi-soft: cubic-bezier(0.32, 0.72, 0, 1);
+      display: block;
+      position: relative;
+      /* (a touch smaller than the 19px it was) */
+      font-size: 17px;
+      width: 1em;
+      height: 0.82em;
+      flex: none;
+      pointer-events: none;
+
+      /* the folder and the box, one over the other */
+      & > :is(.zia-fi-fold, .zia-fb) {
+        position: absolute;
+        inset: 0;
+        perspective: 3em;
+      }
+
+      & > .zia-fi-fold > *,
+      & > .zia-fb > * {
+        position: absolute;
+      }
+
+      /* each centred on the row by what shows when it's closed: the folder
+         by its whole outline, tab and all; the box from its lid down (so up
+         by the gap above the lid). Opening, they rise from there. */
+      & > .zia-fb {
+        translate: 0 -0.08em;
+      }
+    }
   }
 
-  & > .zia-fi {
-    --fi-accent: var(--zia-folder-swatch, var(--zia-group-swatch, var(--zen-primary-color, #5ab9f5)));
-    --fi-spring: cubic-bezier(0.34, 1.5, 0.6, 1);
-    --fi-soft: cubic-bezier(0.32, 0.72, 0, 1);
-    display: block;
-    position: relative;
-    /* (a touch smaller than the 19px it was) */
-    font-size: 17px;
-    width: 1em;
-    height: 0.82em;
-    flex: none;
-    pointer-events: none;
-
-    /* the folder and the box, one over the other */
-    & > :is(.zia-fi-fold, .zia-fb) {
-      position: absolute;
-      inset: 0;
-      perspective: 3em;
-    }
-
-    & > .zia-fi-fold > *,
-    & > .zia-fb > * {
-      position: absolute;
-    }
-
-    /* each centred on the row by what shows when it's closed: the folder
-       by its whole outline, tab and all; the box from its lid down (so up
-       by the gap above the lid). Opening, they rise from there. */
-    & > .zia-fb {
-      translate: 0 -0.08em;
-    }
+  /* A folder's own icon (shown alone, not on the glass) sat a point and a half
+     left of the tabs' icons and the New Tab + below them: in line with them */
+  :is(zen-folder, tab-group:not([split-view-group])):not([zia-icon-on-folder]) > .tab-group-label-container .tab-group-folder-icon:has(.icon image:not([href=""])) > svg {
+    translate: 1.5px 0;
   }
-}
 
-/* A folder's own icon (shown alone, not on the glass) sat a point and a half
-   left of the tabs' icons and the New Tab + below them: in line with them */
-:is(zen-folder, tab-group:not([split-view-group])):not([zia-icon-on-folder]) > .tab-group-label-container .tab-group-folder-icon:has(.icon image:not([href=""])) > svg {
-  translate: 1.5px 0;
-}
+  /* closing eases home (kept plain, so the opening rules below win while open) */
+  .zia-fi-fold > * {
+    transition: transform 0.4s var(--fi-soft), opacity 0.25s var(--fi-soft), left 0.3s var(--fi-soft), right 0.3s var(--fi-soft);
+  }
 
-/* closing eases home (kept plain, so the opening rules below win while open) */
-.zia-fi-fold > * {
-  transition: transform 0.4s var(--fi-soft), opacity 0.25s var(--fi-soft), left 0.3s var(--fi-soft), right 0.3s var(--fi-soft);
-}
+  /* a folder left white (the default) takes the space's colour, a touch
+     lighter so it reads as brightly as the coloured ones */
+  zen-folder:not([zia-folder-color]) > .tab-group-label-container .zia-fi {
+    --fi-accent: color-mix(in srgb, var(--zen-primary-color, #5ab9f5) 85%, white);
+  }
 
-/* a folder left white (the default) takes the space's colour, a touch
-   lighter so it reads as brightly as the coloured ones */
-zen-folder:not([zia-folder-color]) > .tab-group-label-container .zia-fi {
-  --fi-accent: color-mix(in srgb, var(--zen-primary-color, #5ab9f5) 85%, white);
-}
+  /* opening springs a touch past and settles */
+  :is(zen-folder, tab-group:not([split-view-group])):not([collapsed]) > .tab-group-label-container .zia-fi-fold > * {
+    transition: transform 0.55s var(--fi-spring), opacity 0.25s var(--fi-soft), left 0.3s var(--fi-soft), right 0.3s var(--fi-soft);
+  }
 
-/* opening springs a touch past and settles */
-:is(zen-folder, tab-group:not([split-view-group])):not([collapsed]) > .tab-group-label-container .zia-fi-fold > * {
-  transition: transform 0.55s var(--fi-spring), opacity 0.25s var(--fi-soft), left 0.3s var(--fi-soft), right 0.3s var(--fi-soft);
-}
+  /* the front falls open a touch past where it rests, then settles back up */
+  :is(zen-folder, tab-group:not([split-view-group])):not([collapsed]) > .tab-group-label-container .zia-fi-fold > .zia-fi-front {
+    transition: transform 0.6s cubic-bezier(0.3, 1.9, 0.5, 1), opacity 0.25s var(--fi-soft);
+  }
 
-/* the front falls open a touch past where it rests, then settles back up */
-:is(zen-folder, tab-group:not([split-view-group])):not([collapsed]) > .tab-group-label-container .zia-fi-fold > .zia-fi-front {
-  transition: transform 0.6s cubic-bezier(0.3, 1.9, 0.5, 1), opacity 0.25s var(--fi-soft);
-}
+  /* the back and its tab, one shape: bright enough to read on a dark
+     sidebar, and narrower than the front so it never peeks round it */
+  /* (its tab at the top left half as wide again as it was, at 47 of 100, its
+     slope down to the back's top edge the same) */
+  .zia-fi-back {
+    left: 0.1em;
+    right: 0.1em;
+    top: 0;
+    bottom: 0.04em;
+    --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 82' preserveAspectRatio='none'%3E%3Cpath d='M1 12 Q1 0 13 0 H47 Q52 0 56 3 L62 8 Q65 10.5 70 10.5 H87 Q99 10.5 99 22.5 Q100.3 46 99 70 Q99 81 87 81 Q50 83 13 81 Q1 81 1 70 Q-0.3 41 1 12 Z'/%3E%3C/svg%3E");
+    mask: var(--shape) 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(color-mix(in srgb, var(--fi-accent) 62%, white), color-mix(in srgb, var(--fi-accent) 88%, white));
+  }
 
-/* the back and its tab, one shape: bright enough to read on a dark
-   sidebar, and narrower than the front so it never peeks round it */
-/* (its tab at the top left half as wide again as it was, at 47 of 100, its
-   slope down to the back's top edge the same) */
-.zia-fi-back {
-  left: 0.1em;
-  right: 0.1em;
-  top: 0;
-  bottom: 0.04em;
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 82' preserveAspectRatio='none'%3E%3Cpath d='M1 12 Q1 0 13 0 H47 Q52 0 56 3 L62 8 Q65 10.5 70 10.5 H87 Q99 10.5 99 22.5 Q100.3 46 99 70 Q99 81 87 81 Q50 83 13 81 Q1 81 1 70 Q-0.3 41 1 12 Z'/%3E%3C/svg%3E");
-  mask: var(--shape) 0 0 / 100% 100% no-repeat;
-  background: linear-gradient(color-mix(in srgb, var(--fi-accent) 62%, white), color-mix(in srgb, var(--fi-accent) 88%, white));
-}
+  /* the milky glass front, tinted the same, narrowing to the bottom */
+  .zia-fi-front {
+    left: 0.03em;
+    right: 0.03em;
+    bottom: 0;
+    height: 0.66em;
+    border-radius: 0.135em;
+    transform-origin: 50% 100%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.55)), color-mix(in srgb, var(--fi-accent) 45%, rgba(255, 255, 255, 0.35)) 55%, rgba(255, 255, 255, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    /* drawn as its own layer always: Firefox draws it so (a touch softer)
+       while it tips, and went back to drawing it flat the moment it landed
+       shut, its bright lower edge sharpening with a snap */
+    will-change: transform;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 66' preserveAspectRatio='none'%3E%3Cpath d='M1 14.5 Q1 1.2 14.5 1.2 Q50 -1.2 85.5 1.2 Q99 1.2 99 14.5 Q100.35 33.5 96.9 52.5 Q96.2 64.8 82.5 64.8 Q50 67.2 17.5 64.8 Q3.8 64.8 3.1 52.5 Q-0.35 33.5 1 14.5 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
 
-/* the milky glass front, tinted the same, narrowing to the bottom */
-.zia-fi-front {
-  left: 0.03em;
-  right: 0.03em;
-  bottom: 0;
-  height: 0.66em;
-  border-radius: 0.135em;
-  transform-origin: 50% 100%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.55)), color-mix(in srgb, var(--fi-accent) 45%, rgba(255, 255, 255, 0.35)) 55%, rgba(255, 255, 255, 0.55));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  /* drawn as its own layer always: Firefox draws it so (a touch softer)
-     while it tips, and went back to drawing it flat the moment it landed
-     shut, its bright lower edge sharpening with a snap */
-  will-change: transform;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 66' preserveAspectRatio='none'%3E%3Cpath d='M1 14.5 Q1 1.2 14.5 1.2 Q50 -1.2 85.5 1.2 Q99 1.2 99 14.5 Q100.35 33.5 96.9 52.5 Q96.2 64.8 82.5 64.8 Q50 67.2 17.5 64.8 Q3.8 64.8 3.1 52.5 Q-0.35 33.5 1 14.5 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-}
+  /* the sheets, the back one dimmer, further back: hidden until there's something in the folder for them,
+     each peeking over the front's edge, so a closed folder shows how full
+     it is */
+  .zia-fi-sheet {
+    top: 0.04em;
+    height: 0.62em;
+    border-radius: 0.06em;
+    opacity: 0;
+    transform-origin: 50% 100%;
+    /* drawn as its own layer always, as the front is: Firefox drew a sheet
+       so while it slid back down as the folder closed, then flat the moment
+       it landed, snapped half a pixel to the whole pixel */
+    will-change: transform;
+  }
 
-/* the sheets, the back one dimmer, further back: hidden until there's something in the folder for them,
-   each peeking over the front's edge, so a closed folder shows how full
-   it is */
-.zia-fi-sheet {
-  top: 0.04em;
-  height: 0.62em;
-  border-radius: 0.06em;
-  opacity: 0;
-  transform-origin: 50% 100%;
-  /* drawn as its own layer always, as the front is: Firefox drew a sheet
-     so while it slid back down as the folder closed, then flat the moment
-     it landed, snapped half a pixel to the whole pixel */
-  will-change: transform;
-}
+  /* (alone, its insets in whole pixels: at 0.16em its edges fell between
+     pixels, and drawn on its own layer it snapped left of the middle) */
+  .zia-fi-s1 {
+    left: round(nearest, 0.16em, 1px);
+    right: round(nearest, 0.16em, 1px);
+    background: linear-gradient(#fff, #e9e9ee);
+  }
 
-/* (alone, its insets in whole pixels: at 0.16em its edges fell between
-   pixels, and drawn on its own layer it snapped left of the middle) */
-.zia-fi-s1 {
-  left: round(nearest, 0.16em, 1px);
-  right: round(nearest, 0.16em, 1px);
-  background: linear-gradient(#fff, #e9e9ee);
-}
+  .zia-fi-s2 {
+    left: 0.28em;
+    right: 0.12em;
+    top: 0.06em;
+    background: color-mix(in srgb, var(--fi-accent) 25%, white);
+  }
 
-.zia-fi-s2 {
-  left: 0.28em;
-  right: 0.12em;
-  top: 0.06em;
-  background: color-mix(in srgb, var(--fi-accent) 25%, white);
-}
+  .zia-fi-s3 {
+    left: 0.32em;
+    right: 0.08em;
+    top: 0.08em;
+    background: linear-gradient(color-mix(in srgb, var(--fi-accent) 12%, #cfcfd5), color-mix(in srgb, var(--fi-accent) 12%, #b4b4bc));
+  }
 
-.zia-fi-s3 {
-  left: 0.32em;
-  right: 0.08em;
-  top: 0.08em;
-  background: linear-gradient(color-mix(in srgb, var(--fi-accent) 12%, #cfcfd5), color-mix(in srgb, var(--fi-accent) 12%, #b4b4bc));
-}
-
-:is(zen-folder, tab-group)[zia-fi-count="1"] > .tab-group-label-container .zia-fi-s1,
-:is(zen-folder, tab-group)[zia-fi-count="2"] > .tab-group-label-container :is(.zia-fi-s1, .zia-fi-s2),
-:is(zen-folder, tab-group)[zia-fi-count="3"] > .tab-group-label-container .zia-fi-sheet {
-  opacity: 1;
-}
-
-/* a stack from left to right: alone, the sheet sits in the middle; a
-   second slides in behind it on the right, pushing it left; a third goes
-   behind those two, further right, the second moving to the middle */
-:is(zen-folder, tab-group)[zia-fi-count="2"] > .tab-group-label-container .zia-fi-s1 {
-  left: 0.12em;
-  right: 0.28em;
-}
-
-:is(zen-folder, tab-group)[zia-fi-count="3"] > .tab-group-label-container {
-  & .zia-fi-s1 { left: 0.08em; right: 0.32em; }
-  & .zia-fi-s2 { left: 0.2em; right: 0.2em; }
-}
-
-/* open: the front tips forward and the sheets rise, fanning out */
-:is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fi {
-  & .zia-fi-front { transform: rotateX(-32deg); }
-  & .zia-fi-s1 { transform: translateY(-0.12em); }
-}
-
-:is(zen-folder, tab-group):is([zia-fi-count="2"], [zia-fi-count="3"]):not([collapsed]) > .tab-group-label-container .zia-fi {
-  & .zia-fi-s1 { transform: translateY(-0.12em) rotate(-6deg); }
-  & .zia-fi-s2 { transform: translateY(-0.09em) rotate(2deg); transition-delay: 0.05s; }
-  & .zia-fi-s3 { transform: translateY(-0.06em) rotate(9deg); transition-delay: 0.1s; }
-}
-
-/* a tab dropped in: its sheet drops into the folder from above */
-@keyframes zia-fi-drop {
-  0% { opacity: 0; translate: 0 -0.55em; }
-  45% { opacity: 1; translate: 0 0.04em; }
-  70% { translate: 0 -0.03em; }
-  100% { opacity: 1; translate: 0 0; }
-}
-
-:is(zen-folder, tab-group)[zia-fi-drop="1"] > .tab-group-label-container .zia-fi-s1,
-:is(zen-folder, tab-group)[zia-fi-drop="2"] > .tab-group-label-container .zia-fi-s2,
-:is(zen-folder, tab-group)[zia-fi-drop="3"] > .tab-group-label-container .zia-fi-s3 {
-  animation: zia-fi-drop 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) both;
-}
-
-/* a tab dragged out: its sheet lifts up out of the folder, tipping a
-   little, and fades as it goes */
-@keyframes zia-fi-lift {
-  0% { opacity: 1; translate: 0 0; rotate: 0deg; }
-  30% { opacity: 1; translate: 0 -0.12em; rotate: -3deg; }
-  100% { opacity: 0; translate: 0.08em -0.62em; rotate: 8deg; }
-}
-
-:is(zen-folder, tab-group)[zia-fi-lift="1"] > .tab-group-label-container .zia-fi-s1,
-:is(zen-folder, tab-group)[zia-fi-lift="2"] > .tab-group-label-container .zia-fi-s2,
-:is(zen-folder, tab-group)[zia-fi-lift="3"] > .tab-group-label-container .zia-fi-s3 {
-  animation: zia-fi-lift 0.5s cubic-bezier(0.4, 0, 0.6, 1) both;
-}
-
-/* ---- past three: the archive box ---- */
-
-/* one or the other shows; crossing three and four, the old one shrinks and
-   blurs away and the new one grows out of a blur into focus, running a
-   touch past full size */
-:is(zen-folder, tab-group)[zia-fi-full] > .tab-group-label-container .zia-fi-fold,
-:is(zen-folder, tab-group):not([zia-fi-full]) > .tab-group-label-container .zia-fb {
-  opacity: 0;
-}
-
-@keyframes zia-fi-morph-out {
-  from { opacity: 1; scale: 1; filter: blur(0); }
-  to { opacity: 0; scale: 0.5; filter: blur(2px); }
-}
-
-@keyframes zia-fi-morph-in {
-  0% { opacity: 0; scale: 0.5; filter: blur(2px); }
-  62% { opacity: 1; scale: 1.08; filter: blur(0); }
-  100% { opacity: 1; scale: 1; filter: blur(0); }
-}
-
-.zia-fi > [zia-morph-out] {
-  animation: zia-fi-morph-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-.zia-fi > [zia-morph-in] {
-  animation: zia-fi-morph-in 0.42s cubic-bezier(0.3, 0.9, 0.4, 1) both;
-}
-
-/* the inside, in the folder's back's tint, the glass front's size so no
-   band shows round its edge. The box is the folder's width: the lid as
-   wide as the folder's front, the box just inside the lid; like the
-   folder, each edge is bowed out a touch, a squircle's, the corners as
-   they were. */
-.zia-fb-back {
-  left: 0.06em;
-  right: 0.06em;
-  bottom: 0;
-  height: 0.62em;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 62' preserveAspectRatio='none'%3E%3Cpath d='M1 11 Q1 1 11 1 Q44 -1 77 1 Q87 1 87 11 Q89 31 87 51 Q87 61 77 61 Q44 63 11 61 Q1 61 1 51 Q-1 31 1 11 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  background: linear-gradient(color-mix(in srgb, var(--fi-accent) 62%, white), color-mix(in srgb, var(--fi-accent) 88%, white));
-}
-
-/* the pile, layered as in the folder: each sheet a little off from the
-   last and tipped a touch, the ones further back a shade darker; newer
-   ones sit lower, in front. They rise a little while the folder's open,
-   and peek higher the fuller the box. */
-.zia-fb {
-  --fb-rise: 0em;
-}
-
-:is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fb {
-  --fb-rise: -0.1em;
-}
-
-.zia-fb-sheet {
-  left: 0.2em;
-  right: 0.2em;
-  top: calc(0.19em + var(--i) * 0.014em);
-  height: 0.5em;
-  border-radius: 0.04em;
-  background: #fff;
-  opacity: 0;
-  translate: var(--dx) calc(var(--fb-full, 0) * -0.05em);
-  rotate: var(--rz);
-  transform: translateY(var(--fb-rise));
-  filter: brightness(calc(0.8 + var(--i) * 0.028));
-  box-shadow: 0 -0.006em 0 rgba(0, 0, 0, 0.1), -0.008em 0 0.016em rgba(0, 0, 0, 0.22), 0.008em 0 0.016em rgba(0, 0, 0, 0.14);
-  transition: transform 0.4s var(--fi-spring), translate 0.35s var(--fi-soft);
-  /* (its own layer always, as the folder's sheets: no snap as it lands) */
-  will-change: transform;
-
-  &[zia-on] {
+  :is(zen-folder, tab-group)[zia-fi-count="1"] > .tab-group-label-container .zia-fi-s1,
+  :is(zen-folder, tab-group)[zia-fi-count="2"] > .tab-group-label-container :is(.zia-fi-s1, .zia-fi-s2),
+  :is(zen-folder, tab-group)[zia-fi-count="3"] > .tab-group-label-container .zia-fi-sheet {
     opacity: 1;
   }
 
-  &:nth-child(2) { --dx: -0.05em; --rz: -2deg; }
-  &:nth-child(3) { --dx: 0.05em; --rz: 1.8deg; }
-  &:nth-child(4) { --dx: -0.02em; --rz: -1deg; }
-  &:nth-child(5) { --dx: 0.04em; --rz: 2deg; }
-  &:nth-child(6) { --dx: -0.05em; --rz: -2deg; }
-  &:nth-child(7) { --dx: 0.03em; --rz: 1.5deg; }
-  &:nth-child(8) { --dx: -0.03em; --rz: -1.6deg; }
-  &:nth-child(9) { --dx: 0.02em; --rz: 1deg; }
-}
+  /* a stack from left to right: alone, the sheet sits in the middle; a
+     second slides in behind it on the right, pushing it left; a third goes
+     behind those two, further right, the second moving to the middle */
+  :is(zen-folder, tab-group)[zia-fi-count="2"] > .tab-group-label-container .zia-fi-s1 {
+    left: 0.12em;
+    right: 0.28em;
+  }
 
-/* a sheet dropping in, with the folder's bounce; or rising back out */
-@keyframes zia-fb-fall {
-  0% { opacity: 0; transform: translateY(calc(var(--fb-rise) - 0.6em)); }
-  45% { opacity: 1; transform: translateY(calc(var(--fb-rise) + 0.04em)); }
-  70% { transform: translateY(calc(var(--fb-rise) - 0.03em)); }
-  100% { opacity: 1; transform: translateY(var(--fb-rise)); }
-}
+  :is(zen-folder, tab-group)[zia-fi-count="3"] > .tab-group-label-container {
+    & .zia-fi-s1 { left: 0.08em; right: 0.32em; }
+    & .zia-fi-s2 { left: 0.2em; right: 0.2em; }
+  }
 
-.zia-fb-sheet[zia-fall] {
-  animation: zia-fb-fall 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) both;
-}
+  /* open: the front tips forward and the sheets rise, fanning out */
+  :is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fi {
+    & .zia-fi-front { transform: rotateX(-32deg); }
+    & .zia-fi-s1 { transform: translateY(-0.12em); }
+  }
 
-.zia-fb-sheet[zia-rise] {
-  animation: zia-fb-fall 0.5s cubic-bezier(0.4, 0, 0.6, 1) reverse backwards;
-}
+  :is(zen-folder, tab-group):is([zia-fi-count="2"], [zia-fi-count="3"]):not([collapsed]) > .tab-group-label-container .zia-fi {
+    & .zia-fi-s1 { transform: translateY(-0.12em) rotate(-6deg); }
+    & .zia-fi-s2 { transform: translateY(-0.09em) rotate(2deg); transition-delay: 0.05s; }
+    & .zia-fi-s3 { transform: translateY(-0.06em) rotate(9deg); transition-delay: 0.1s; }
+  }
 
-/* past eight: a sheet that drops in and out of sight, or comes out */
-.zia-fb-pass {
-  left: 0.2em;
-  right: 0.2em;
-  top: 0.19em;
-  height: 0.5em;
-  border-radius: 0.04em;
-  background: #fff;
-  opacity: 0;
-  box-shadow: 0 0.01em 0.03em rgba(0, 0, 0, 0.28);
-}
+  /* a tab dropped in: its sheet drops into the folder from above */
+  @keyframes zia-fi-drop {
+    0% { opacity: 0; translate: 0 -0.55em; }
+    45% { opacity: 1; translate: 0 0.04em; }
+    70% { translate: 0 -0.03em; }
+    100% { opacity: 1; translate: 0 0; }
+  }
 
-@keyframes zia-fb-pass {
-  0% { opacity: 0; translate: 0 -0.6em; }
-  5% { opacity: 1; }
-  45% { translate: 0 0.04em; }
-  70% { translate: 0 -0.03em; }
-  99% { opacity: 1; translate: 0 0.04em; }
-  100% { opacity: 0; translate: 0 0.04em; }
-}
+  :is(zen-folder, tab-group)[zia-fi-drop="1"] > .tab-group-label-container .zia-fi-s1,
+  :is(zen-folder, tab-group)[zia-fi-drop="2"] > .tab-group-label-container .zia-fi-s2,
+  :is(zen-folder, tab-group)[zia-fi-drop="3"] > .tab-group-label-container .zia-fi-s3 {
+    animation: zia-fi-drop 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+  }
 
-.zia-fb-pass[zia-in] {
-  animation: zia-fb-pass 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) backwards;
-}
+  /* a tab dragged out: its sheet lifts up out of the folder, tipping a
+     little, and fades as it goes */
+  @keyframes zia-fi-lift {
+    0% { opacity: 1; translate: 0 0; rotate: 0deg; }
+    30% { opacity: 1; translate: 0 -0.12em; rotate: -3deg; }
+    100% { opacity: 0; translate: 0.08em -0.62em; rotate: 8deg; }
+  }
 
-.zia-fb-pass[zia-out] {
-  animation: zia-fb-pass 0.5s cubic-bezier(0.4, 0, 0.6, 1) reverse backwards;
-}
+  :is(zen-folder, tab-group)[zia-fi-lift="1"] > .tab-group-label-container .zia-fi-s1,
+  :is(zen-folder, tab-group)[zia-fi-lift="2"] > .tab-group-label-container .zia-fi-s2,
+  :is(zen-folder, tab-group)[zia-fi-lift="3"] > .tab-group-label-container .zia-fi-s3 {
+    animation: zia-fi-lift 0.5s cubic-bezier(0.4, 0, 0.6, 1) both;
+  }
 
-/* the glass front, as the folder's */
-.zia-fb-front {
-  left: 0.06em;
-  right: 0.06em;
-  bottom: 0;
-  height: 0.56em;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 56' preserveAspectRatio='none'%3E%3Cpath d='M1 11 Q1 1 11 1 Q44 -1 77 1 Q87 1 87 11 Q89 28 87 45 Q87 55 77 55 Q44 57 11 55 Q1 55 1 45 Q-1 28 1 11 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.55)), color-mix(in srgb, var(--fi-accent) 45%, rgba(255, 255, 255, 0.35)) 55%, rgba(255, 255, 255, 0.55));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-}
+  /* ---- past three: the archive box ---- */
 
-/* the lid, in the same glass; it rides a touch higher the fuller the box,
-   and lifts and tips back while the folder's open or a sheet goes by */
-.zia-fb-lid {
-  left: 0.03em;
-  right: 0.03em;
-  height: 0.13em;
-  bottom: calc(0.53em + var(--fb-full, 0) * 0.05em);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 13' preserveAspectRatio='none'%3E%3Cpath d='M0.6 5.6 Q0.6 0.6 5.6 0.6 Q47 -0.6 88.4 0.6 Q93.4 0.6 93.4 5.6 V7.4 Q93.4 12.4 88.4 12.4 Q47 13.6 5.6 12.4 Q0.6 12.4 0.6 7.4 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.7)), color-mix(in srgb, var(--fi-accent) 62%, rgba(255, 255, 255, 0.45)));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0.02em 0.035em rgba(0, 0, 0, 0.22);
-  transition: transform 0.32s var(--fi-spring), bottom 0.35s var(--fi-soft);
-  will-change: transform;
-}
+  /* one or the other shows; crossing three and four, the old one shrinks and
+     blurs away and the new one grows out of a blur into focus, running a
+     touch past full size */
+  :is(zen-folder, tab-group)[zia-fi-full] > .tab-group-label-container .zia-fi-fold,
+  :is(zen-folder, tab-group):not([zia-fi-full]) > .tab-group-label-container .zia-fb {
+    opacity: 0;
+  }
 
-:is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fb-lid,
-.zia-fi[zia-fb-peek] .zia-fb-lid {
-  transform: translate(-0.05em, -0.2em) rotate(-14deg);
-}
+  @keyframes zia-fi-morph-out {
+    from { opacity: 1; scale: 1; filter: blur(0); }
+    to { opacity: 0; scale: 0.5; filter: blur(2px); }
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .zia-fi :is(.zia-fi-fold, .zia-fb, .zia-fi-fold > *, .zia-fb > *) {
-    transition-duration: 0.01s !important;
-    animation: none !important;
+  @keyframes zia-fi-morph-in {
+    0% { opacity: 0; scale: 0.5; filter: blur(2px); }
+    62% { opacity: 1; scale: 1.08; filter: blur(0); }
+    100% { opacity: 1; scale: 1; filter: blur(0); }
+  }
+
+  .zia-fi > [zia-morph-out] {
+    animation: zia-fi-morph-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  .zia-fi > [zia-morph-in] {
+    animation: zia-fi-morph-in 0.42s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+  }
+
+  /* the inside, in the folder's back's tint, the glass front's size so no
+     band shows round its edge. The box is the folder's width: the lid as
+     wide as the folder's front, the box just inside the lid; like the
+     folder, each edge is bowed out a touch, a squircle's, the corners as
+     they were. */
+  .zia-fb-back {
+    left: 0.06em;
+    right: 0.06em;
+    bottom: 0;
+    height: 0.62em;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 62' preserveAspectRatio='none'%3E%3Cpath d='M1 11 Q1 1 11 1 Q44 -1 77 1 Q87 1 87 11 Q89 31 87 51 Q87 61 77 61 Q44 63 11 61 Q1 61 1 51 Q-1 31 1 11 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(color-mix(in srgb, var(--fi-accent) 62%, white), color-mix(in srgb, var(--fi-accent) 88%, white));
+  }
+
+  /* the pile, layered as in the folder: each sheet a little off from the
+     last and tipped a touch, the ones further back a shade darker; newer
+     ones sit lower, in front. They rise a little while the folder's open,
+     and peek higher the fuller the box. */
+  .zia-fb {
+    --fb-rise: 0em;
+  }
+
+  :is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fb {
+    --fb-rise: -0.1em;
+  }
+
+  .zia-fb-sheet {
+    left: 0.2em;
+    right: 0.2em;
+    top: calc(0.19em + var(--i) * 0.014em);
+    height: 0.5em;
+    border-radius: 0.04em;
+    background: #fff;
+    opacity: 0;
+    translate: var(--dx) calc(var(--fb-full, 0) * -0.05em);
+    rotate: var(--rz);
+    transform: translateY(var(--fb-rise));
+    filter: brightness(calc(0.8 + var(--i) * 0.028));
+    box-shadow: 0 -0.006em 0 rgba(0, 0, 0, 0.1), -0.008em 0 0.016em rgba(0, 0, 0, 0.22), 0.008em 0 0.016em rgba(0, 0, 0, 0.14);
+    transition: transform 0.4s var(--fi-spring), translate 0.35s var(--fi-soft);
+    /* (its own layer always, as the folder's sheets: no snap as it lands) */
+    will-change: transform;
+
+    &[zia-on] {
+      opacity: 1;
+    }
+
+    &:nth-child(2) { --dx: -0.05em; --rz: -2deg; }
+    &:nth-child(3) { --dx: 0.05em; --rz: 1.8deg; }
+    &:nth-child(4) { --dx: -0.02em; --rz: -1deg; }
+    &:nth-child(5) { --dx: 0.04em; --rz: 2deg; }
+    &:nth-child(6) { --dx: -0.05em; --rz: -2deg; }
+    &:nth-child(7) { --dx: 0.03em; --rz: 1.5deg; }
+    &:nth-child(8) { --dx: -0.03em; --rz: -1.6deg; }
+    &:nth-child(9) { --dx: 0.02em; --rz: 1deg; }
+  }
+
+  /* a sheet dropping in, with the folder's bounce; or rising back out */
+  @keyframes zia-fb-fall {
+    0% { opacity: 0; transform: translateY(calc(var(--fb-rise) - 0.6em)); }
+    45% { opacity: 1; transform: translateY(calc(var(--fb-rise) + 0.04em)); }
+    70% { transform: translateY(calc(var(--fb-rise) - 0.03em)); }
+    100% { opacity: 1; transform: translateY(var(--fb-rise)); }
+  }
+
+  .zia-fb-sheet[zia-fall] {
+    animation: zia-fb-fall 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+  }
+
+  .zia-fb-sheet[zia-rise] {
+    animation: zia-fb-fall 0.5s cubic-bezier(0.4, 0, 0.6, 1) reverse backwards;
+  }
+
+  /* past eight: a sheet that drops in and out of sight, or comes out */
+  .zia-fb-pass {
+    left: 0.2em;
+    right: 0.2em;
+    top: 0.19em;
+    height: 0.5em;
+    border-radius: 0.04em;
+    background: #fff;
+    opacity: 0;
+    box-shadow: 0 0.01em 0.03em rgba(0, 0, 0, 0.28);
+  }
+
+  @keyframes zia-fb-pass {
+    0% { opacity: 0; translate: 0 -0.6em; }
+    5% { opacity: 1; }
+    45% { translate: 0 0.04em; }
+    70% { translate: 0 -0.03em; }
+    99% { opacity: 1; translate: 0 0.04em; }
+    100% { opacity: 0; translate: 0 0.04em; }
+  }
+
+  .zia-fb-pass[zia-in] {
+    animation: zia-fb-pass 0.6s cubic-bezier(0.3, 0.9, 0.4, 1) backwards;
+  }
+
+  .zia-fb-pass[zia-out] {
+    animation: zia-fb-pass 0.5s cubic-bezier(0.4, 0, 0.6, 1) reverse backwards;
+  }
+
+  /* the glass front, as the folder's */
+  .zia-fb-front {
+    left: 0.06em;
+    right: 0.06em;
+    bottom: 0;
+    height: 0.56em;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 56' preserveAspectRatio='none'%3E%3Cpath d='M1 11 Q1 1 11 1 Q44 -1 77 1 Q87 1 87 11 Q89 28 87 45 Q87 55 77 55 Q44 57 11 55 Q1 55 1 45 Q-1 28 1 11 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.55)), color-mix(in srgb, var(--fi-accent) 45%, rgba(255, 255, 255, 0.35)) 55%, rgba(255, 255, 255, 0.55));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* the lid, in the same glass; it rides a touch higher the fuller the box,
+     and lifts and tips back while the folder's open or a sheet goes by */
+  .zia-fb-lid {
+    left: 0.03em;
+    right: 0.03em;
+    height: 0.13em;
+    bottom: calc(0.53em + var(--fb-full, 0) * 0.05em);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 13' preserveAspectRatio='none'%3E%3Cpath d='M0.6 5.6 Q0.6 0.6 5.6 0.6 Q47 -0.6 88.4 0.6 Q93.4 0.6 93.4 5.6 V7.4 Q93.4 12.4 88.4 12.4 Q47 13.6 5.6 12.4 Q0.6 12.4 0.6 7.4 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--fi-accent) 55%, rgba(255, 255, 255, 0.7)), color-mix(in srgb, var(--fi-accent) 62%, rgba(255, 255, 255, 0.45)));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0.02em 0.035em rgba(0, 0, 0, 0.22);
+    transition: transform 0.32s var(--fi-spring), bottom 0.35s var(--fi-soft);
+    will-change: transform;
+  }
+
+  :is(zen-folder, tab-group):not([collapsed]) > .tab-group-label-container .zia-fb-lid,
+  .zia-fi[zia-fb-peek] .zia-fb-lid {
+    transform: translate(-0.05em, -0.2em) rotate(-14deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zia-fi :is(.zia-fi-fold, .zia-fb, .zia-fi-fold > *, .zia-fb > *) {
+      transition-duration: 0.01s !important;
+      animation: none !important;
+    }
+  }
+
+  /* ---- a folder's own icon, on the glass front ---- */
+
+  /* centred on the front, so it tips with it as the folder opens; on the
+     box, on its front. White on every folder, with no shadow. An emoji
+     keeps its own colours. */
+  .zia-fi-mark {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    translate: -50% -50%;
+    object-fit: contain;
+    -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
+    fill: rgb(255, 255, 255);
+    stroke: rgb(255, 255, 255);
+    pointer-events: none;
+  }
+
+  :is(zen-folder, tab-group)[zia-fi-marked] > .tab-group-label-container .zia-fi-mark {
+    display: block;
   }
 }
-
-/* ---- a folder's own icon, on the glass front ---- */
-
-/* centred on the front, so it tips with it as the folder opens; on the
-   box, on its front. White on every folder, with no shadow. An emoji
-   keeps its own colours. */
-.zia-fi-mark {
-  display: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0.5em;
-  height: 0.5em;
-  translate: -50% -50%;
-  object-fit: contain;
-  -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
-  fill: rgb(255, 255, 255);
-  stroke: rgb(255, 255, 255);
-  pointer-events: none;
-}
-
-:is(zen-folder, tab-group)[zia-fi-marked] > .tab-group-label-container .zia-fi-mark {
-  display: block;
-}
-
