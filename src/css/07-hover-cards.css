@@ -471,7 +471,7 @@
 }
 
 /* a coloured folder's card takes its colour (zia.folders.tint-card) */
-@media -moz-pref("zia.folders.tint-card") {
+@media -moz-pref("zia.folders.tint-card") and -moz-pref("zia.folders.zia-look") {
   #zia-folder-card {
     &[zia-folder-color="green"] { --zia-folder-swatch: var(--zia-fc-green); }
     &[zia-folder-color="blue"] { --zia-folder-swatch: var(--zia-fc-blue); }

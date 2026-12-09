@@ -85,8 +85,10 @@
     color: var(--zia-sidebar-ink) !important;
   }
 
-  & :is(zen-folder[zia-folder-color], tab-group:not([split-view-group])) > .tab-group-label-container > label {
-    color: color-mix(in srgb, var(--zia-folder-swatch, var(--zia-sidebar-ink)) 70%, var(--zia-sidebar-ink)) !important;
+  @media -moz-pref("zia.folders.zia-look") {
+    & :is(zen-folder[zia-folder-color], tab-group:not([split-view-group])) > .tab-group-label-container > label {
+      color: color-mix(in srgb, var(--zia-folder-swatch, var(--zia-sidebar-ink)) 70%, var(--zia-sidebar-ink)) !important;
+    }
   }
 
   & zen-folder > .tab-group-label-container > .zia-folder-close {

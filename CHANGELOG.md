@@ -4,6 +4,13 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.23] — 2026-12-09
+
+### Added
+
+- "Zia's folders" setting (on by default). Off, folders look as Zen draws them: Zen's folder
+  icon, no arrow, box, colours or "Drag tabs here" slot, while the rest of Zia stays (#641).
+
 ## [2.122.22] — 2026-12-08
 
 ### Added

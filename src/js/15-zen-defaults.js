@@ -102,6 +102,7 @@
       Services.prefs.setBoolPref(FIREFOX_FOR_ZIA[zia][0], Services.prefs.getBoolPref(zia));
     });
     set("zia.urlbar.zia-look", true);
+    set("zia.folders.zia-look", true);
     set("zia.glass", false);
     // 2.95.11's "Zen's own address bar" is now "Zia's address bar", the other
     // way round, as the other options are: anyone who'd turned Zen's on

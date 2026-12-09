@@ -123,6 +123,12 @@
           "property": "zia.features.tab-hover-cards",
           "value": true
         }
+      },
+      {
+        "if": {
+          "property": "zia.folders.zia-look",
+          "value": true
+        }
       }
     ]
   },
@@ -369,6 +375,13 @@
   },
   {
     "type": "checkbox",
+    "label": "Zia's folders: glass icon, box, colours and \"Drag tabs here\" slot (off: Zen's own)",
+    "property": "zia.folders.zia-look",
+    "since": "2.122.23",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
     "label": "Folders open and close with a spring",
     "property": "zia.folders.bounce",
     "defaultValue": true
@@ -377,7 +390,15 @@
     "type": "checkbox",
     "label": "Coloured folders show their colour only when hovered or open",
     "property": "zia.folders.tint-when-open",
-    "defaultValue": false
+    "defaultValue": false,
+    "conditions": [
+      {
+        "if": {
+          "property": "zia.folders.zia-look",
+          "value": true
+        }
+      }
+    ]
   },
   {
     "type": "checkbox",
