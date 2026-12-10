@@ -896,6 +896,13 @@ zen-folder > .tab-group-label-container > .zia-folder-close:hover {
   overflow-y: clip !important;
 }
 
+/* A tab group in the tabs section grows each row from nothing as it opens:
+   each row clips its name while it grows (Firefox clips them shutting),
+   so the names aren't drawn over each other (zia.uc.js, #645) */
+.tabbrowser-tab[zia-row-growing] {
+  overflow: clip !important;
+}
+
 /* A space collapsed (its name clicked) with a tab open in one of its
    folders: Zen keeps just that tab, and hides its folder's name too. The
    folder's name stays (and any folder it's in), so the tab isn't left

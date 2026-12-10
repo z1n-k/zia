@@ -4,6 +4,13 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.24] — 2026-12-10
+
+### Fixed
+
+- Opening a tab group in the tabs section (Advanced Tab Groups) no longer draws its tabs' names
+  piled on top of each other while it opens: each row is uncovered cleanly as it grows (#645).
+
 ## [2.122.23] — 2026-12-09
 
 ### Added

@@ -322,6 +322,7 @@
     safely("moveTabsLikeDia", moveTabsLikeDia);
     safely("hideTabListScrollbars", hideTabListScrollbars);
     safely("addFolderBounce", addFolderBounce);
+    safely("clipGrowingGroupRows", clipGrowingGroupRows);
     safely("keepFolderNamesInCollapsedSpaces", keepFolderNamesInCollapsedSpaces);
     safely("tuckAwayUnopenedPins", tuckAwayUnopenedPins);
     safely("revealOpenSubfolders", revealOpenSubfolders);

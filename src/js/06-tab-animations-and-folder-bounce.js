@@ -580,6 +580,35 @@
     return keyframes;
   }
 
+  // A tab group in the tabs section (Firefox's, as Advanced Tab Groups makes them) opens
+  // by growing each of its rows from nothing (a max-height transition), and nothing
+  // clipped them: their names were drawn over each other until they'd grown (#645).
+  // Each row clips while it grows, so it's uncovered from the top instead (shutting,
+  // Firefox clips them itself).
+  function clipGrowingGroupRows() {
+    const tabs = gBrowser.tabContainer;
+    if (!tabs) {
+      return;
+    }
+    const isGroupRow = (event) =>
+      event.propertyName === "max-height" &&
+      event.target.classList?.contains("tabbrowser-tab") &&
+      event.target.group?.localName === "tab-group" &&
+      !event.target.group.hasAttribute("split-view-group");
+    tabs.addEventListener("transitionrun", (event) => {
+      if (isGroupRow(event)) {
+        event.target.setAttribute("zia-row-growing", "true");
+      }
+    });
+    const settle = (event) => {
+      if (isGroupRow(event)) {
+        event.target.removeAttribute("zia-row-growing");
+      }
+    };
+    tabs.addEventListener("transitionend", settle);
+    tabs.addEventListener("transitioncancel", settle);
+  }
+
   function addFolderBounce() {
     const animate = Element.prototype.animate;
     if (animate.__zia) {
