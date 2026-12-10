@@ -382,6 +382,12 @@
     white-space: pre;
   }
 
+  /* Little Zen centres the address on its bar, beside Zen's container chip: Zia's domain and
+     title too (#646) */
+  :root[zen-little-window="true"] :is(#zia-url-title, #zia-url-plain) {
+    justify-content: center;
+  }
+
   #zia-url-title .zia-url-title-rest,
   #zia-url-plain .zia-url-title-rest {
     opacity: 0.55;

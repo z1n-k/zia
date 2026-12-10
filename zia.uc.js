@@ -23762,10 +23762,20 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
   function startLittleZen() {
     const { STATE_STOP, STATE_IS_WINDOW } = Ci.nsIWebProgressListener;
     const { LOCATION_CHANGE_SAME_DOCUMENT, LOCATION_CHANGE_ERROR_PAGE } = Ci.nsIWebProgressListener;
+    // (and the address as in the main window: the site's domain and the page's title, #646;
+    // Zen's "Open in" pill and container chip stay as Zen draws them)
+    safely("createTitleElement", createTitleElement);
+    safely("watchTitleOnly", watchTitleOnly);
     gBrowser.tabContainer.addEventListener("TabSelect", () => {
       snapColorForTab(gBrowser.selectedBrowser);
       scheduleColor(60);
       scheduleColor(400);
+      updateTitle();
+    });
+    gBrowser.tabContainer.addEventListener("TabAttrModified", (event) => {
+      if (event.target === gBrowser.selectedTab) {
+        updateTitle();
+      }
     });
     gBrowser.addTabsProgressListener({
       onStateChange(browser, webProgress, request, stateFlags) {
@@ -23780,6 +23790,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
               scheduleColor(ms);
             }
           }
+          updateTitle();
         }
       },
       onLocationChange(browser, webProgress, request, location, flags) {
@@ -23805,8 +23816,13 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
             applyColor(known);
           }
         }
+        updateTitle();
       },
     });
+    const urlbar = gURLBar.textbox || document.getElementById("urlbar");
+    if (urlbar) {
+      new MutationObserver(updateTitle).observe(urlbar, { attributes: true, attributeFilter: ["pageproxystate"] });
+    }
     safely("registerScrollActor", registerScrollActor);
     safely("watchScrollInput", watchScrollInput);
     safely("watchColorDrift", watchColorDrift);
@@ -23814,6 +23830,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     for (const ms of [50, 800, 2000]) {
       scheduleColor(ms);
     }
+    updateTitle();
   }
 
   function start() {

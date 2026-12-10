@@ -4,6 +4,14 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.25] — 2026-12-10
+
+### Added
+
+- Little Zen windows show the address as the main window does: the site's domain and the page's
+  title, centred, with the full address on hover. Zen's "Open in" button and container label
+  stay as they are (#646).
+
 ## [2.122.24] — 2026-12-10
 
 ### Fixed
