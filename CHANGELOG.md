@@ -4,6 +4,18 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.26] — 2026-12-11
+
+### Fixed
+
+- Works with Zen 1.26: split view shows one toolbar per pane again. Zen 1.26 added its own pane
+  toolbars, which showed under Zia's and pushed each page down.
+- Works with Zen 1.26: the toolbar colour picker reads the colour under the pointer on pages
+  where Zen shows its Developer Mode toolbar (local sites), instead of one from further down.
+- Split view with Zen's single toolbar (Windows, Linux): the window's minimise, maximise and close
+  buttons get their own room at the end of the top-right pane's toolbar, instead of showing over
+  its copy link, site settings and close buttons (#650).
+
 ## [2.122.25] — 2026-12-10
 
 ### Added
