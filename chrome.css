@@ -5956,8 +5956,8 @@ findbar {
   }
 
   /* The window's buttons, over the end of the top-right pane's toolbar (11-split-panes.js,
-     #524) */
-  &:has(.zia-pane-bar[window-buttons]) #nav-bar > .titlebar-buttonbox-container {
+     #524); with Zen's single toolbar they're in the strip above the page (#650) */
+  &:has(.zia-pane-bar[window-buttons]) :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container {
     position: fixed !important;
     top: var(--zia-split-buttons-top) !important;
     right: var(--zia-split-buttons-right) !important;
@@ -5973,7 +5973,7 @@ findbar {
     opacity: 1 !important;
   }
 
-  &:has(.zia-pane-bar[window-buttons][light]) #nav-bar > .titlebar-buttonbox-container {
+  &:has(.zia-pane-bar[window-buttons][light]) :is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container {
     color: rgb(28, 28, 30);
   }
 
@@ -5993,6 +5993,18 @@ findbar {
       box-shadow: var(--zia-card-shadow) !important;
     }
   }
+}
+
+/* Zen 1.26 gives each split pane a toolbar of its own, in the page's stack: Zia's pane
+   toolbar does that job, so Zen's isn't shown under it (Developer Mode's, on local sites,
+   stays) */
+.browserContainer:has(> .zia-pane-bar) > .browserStack > .zen-browser-toolbar[split]:not([developer]) {
+  display: none !important;
+}
+
+/* (and the room Zen keeps above the page for it) */
+.browserSidebarContainer[zen-browser-toolbar]:not([zen-browser-toolbar="developer"]):has(> .browserContainer > .zia-pane-bar) {
+  --zen-browser-toolbar-inset: 0px !important;
 }
 
 .browserContainer:has(> .zia-pane-bar) > .browserStack {

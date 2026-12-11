@@ -337,8 +337,9 @@
   }
 
   // The window's buttons (minimise, maximise, close) at the end of the top-right pane's
-  // toolbar: they're in the main toolbar, which a split hides (#524). Room is kept for them
-  // there, and they're drawn over it.
+  // toolbar: they're in the main toolbar, which a split hides (#524), or with Zen's single
+  // toolbar in the strip above the page that holds them (#650). Room is kept for them there,
+  // and they're drawn over it.
   function placeWindowButtons(containers) {
     let corner = null;
     for (const container of containers) {
@@ -349,7 +350,9 @@
         corner = { bar, rect };
       }
     }
-    const box = document.querySelector("#nav-bar .titlebar-buttonbox-container");
+    const box = document.querySelector(
+      ":is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container"
+    );
     const width = box?.getBoundingClientRect().width || 0;
     if (!corner || !width) {
       return;

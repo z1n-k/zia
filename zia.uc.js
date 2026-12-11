@@ -1027,15 +1027,28 @@
       endColorPick(true);
     };
 
+    // (the point on the page itself: the overlay covers the page's whole stack, which since
+    // Zen 1.26 can hold Zen's own toolbar above the page, as on local sites)
+    const onPage = (event) => {
+      const page = browser.getBoundingClientRect();
+      const x = event.clientX - page.left;
+      const y = event.clientY - page.top;
+      return x >= 0 && y >= 0 && x < page.width && y < page.height ? { x, y } : null;
+    };
     overlay.addEventListener("mousemove", (event) => {
       if (bar.contains(event.target)) {
+        loupe.hidden = true;
+        return;
+      }
+      const page = onPage(event);
+      if (!page) {
         loupe.hidden = true;
         return;
       }
       const rect = overlay.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
-      const rgb = colorAt(shot, x, y);
+      const rgb = colorAt(shot, page.x, page.y);
       loupe.hidden = false;
       loupe.style.translate = `${x + 14}px ${y + 14}px`;
       swatch.style.backgroundColor = cssColor(rgb);
@@ -1051,8 +1064,10 @@
         return;
       }
       event.preventDefault();
-      const rect = overlay.getBoundingClientRect();
-      keep(colorAt(shot, event.clientX - rect.left, event.clientY - rect.top));
+      const page = onPage(event);
+      if (page) {
+        keep(colorAt(shot, page.x, page.y));
+      }
     });
     input.addEventListener("input", () => {
       const rgb = rgbOfHex(input.value);
@@ -6022,8 +6037,9 @@
   }
 
   // The window's buttons (minimise, maximise, close) at the end of the top-right pane's
-  // toolbar: they're in the main toolbar, which a split hides (#524). Room is kept for them
-  // there, and they're drawn over it.
+  // toolbar: they're in the main toolbar, which a split hides (#524), or with Zen's single
+  // toolbar in the strip above the page that holds them (#650). Room is kept for them there,
+  // and they're drawn over it.
   function placeWindowButtons(containers) {
     let corner = null;
     for (const container of containers) {
@@ -6034,7 +6050,9 @@
         corner = { bar, rect };
       }
     }
-    const box = document.querySelector("#nav-bar .titlebar-buttonbox-container");
+    const box = document.querySelector(
+      ":is(#nav-bar, #zen-appcontent-navbar-container) > .titlebar-buttonbox-container"
+    );
     const width = box?.getBoundingClientRect().width || 0;
     if (!corner || !width) {
       return;
