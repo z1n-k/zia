@@ -250,9 +250,21 @@
 
   let paneFrame = null;
 
+  // Optional (zia.split.pane-bars, on by default): off, no pane gets a bar of its own, and the
+  // window's one address bar follows the pane you're in, as without Zia (Discord)
+  const PANE_BARS_PREF = "zia.split.pane-bars";
+
+  function paneBarsOn() {
+    try {
+      return Services.prefs.getBoolPref(PANE_BARS_PREF, true);
+    } catch (err) {
+      return true;
+    }
+  }
+
   function refreshPanes() {
     paneFrame = null;
-    const containers = splitContainers();
+    const containers = paneBarsOn() ? splitContainers() : [];
     setFlag("zia-split", containers.length > 1);
 
     for (const bar of gBrowser.tabpanels.querySelectorAll(".zia-pane-bar")) {
@@ -389,6 +401,7 @@
       }
     });
     window.addEventListener("resize", schedulePanes);
+    watchPrefs([PANE_BARS_PREF], schedulePanes);
 
     const { STATE_START, STATE_STOP, STATE_IS_WINDOW } = Ci.nsIWebProgressListener;
     gBrowser.addTabsProgressListener({

@@ -5950,9 +5950,21 @@
 
   let paneFrame = null;
 
+  // Optional (zia.split.pane-bars, on by default): off, no pane gets a bar of its own, and the
+  // window's one address bar follows the pane you're in, as without Zia (Discord)
+  const PANE_BARS_PREF = "zia.split.pane-bars";
+
+  function paneBarsOn() {
+    try {
+      return Services.prefs.getBoolPref(PANE_BARS_PREF, true);
+    } catch (err) {
+      return true;
+    }
+  }
+
   function refreshPanes() {
     paneFrame = null;
-    const containers = splitContainers();
+    const containers = paneBarsOn() ? splitContainers() : [];
     setFlag("zia-split", containers.length > 1);
 
     for (const bar of gBrowser.tabpanels.querySelectorAll(".zia-pane-bar")) {
@@ -6089,6 +6101,7 @@
       }
     });
     window.addEventListener("resize", schedulePanes);
+    watchPrefs([PANE_BARS_PREF], schedulePanes);
 
     const { STATE_START, STATE_STOP, STATE_IS_WINDOW } = Ci.nsIWebProgressListener;
     gBrowser.addTabsProgressListener({
@@ -6882,6 +6895,7 @@
     });
     set("zia.urlbar.zia-look", true);
     set("zia.folders.zia-look", true);
+    set("zia.split.pane-bars", true);
     set("zia.glass", false);
     // 2.95.11's "Zen's own address bar" is now "Zia's address bar", the other
     // way round, as the other options are: anyone who'd turned Zen's on
@@ -22825,6 +22839,7 @@ function ziaGlow(container, { dark = true, cornerShape = "" } = {}) {
     "zia.newtab.search-engine": ["Search page in new tabs", "Your search engine's page, unless an extension has its own. Off: Zen's new tab page."],
     "zia.newtab.focus-address-bar": ["New tabs start in the address bar", "Ready to type."],
     "zia.swipe.dia-arrow": ["Swipe arrow", "Dia's round arrow when swiping back or forward. Hold it to list the pages."],
+    "zia.split.pane-bars": ["Address bar on each pane", "In split view. Off: one address bar, for the pane you're in."],
     "zia.split.drop-cards": ["Split drop cards", "When dragging a tab onto the page to split it. Off: Zen's."],
     "zia.pdf.dia-style": ["Zia PDF viewer", "Reopen a PDF to see it."],
     "zia.status-bar": ["Link previews", "Shows where a link goes, at the foot of the page, as you hover it."],

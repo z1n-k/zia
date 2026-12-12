@@ -6040,6 +6040,18 @@ findbar {
   display: none !important;
 }
 
+/* (with one address bar for every pane, zia.split.pane-bars off, Zen's go too: the window's own
+   bar follows the pane you're in) */
+@media not -moz-pref("zia.split.pane-bars") {
+  .zen-browser-toolbar[split]:not([developer]) {
+    display: none !important;
+  }
+
+  .browserSidebarContainer[zen-browser-toolbar]:not([zen-browser-toolbar="developer"]) {
+    --zen-browser-toolbar-inset: 0px !important;
+  }
+}
+
 /* (and the room Zen keeps above the page for it) */
 .browserSidebarContainer[zen-browser-toolbar]:not([zen-browser-toolbar="developer"]):has(> .browserContainer > .zia-pane-bar) {
   --zen-browser-toolbar-inset: 0px !important;

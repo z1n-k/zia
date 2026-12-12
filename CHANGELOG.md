@@ -4,6 +4,14 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.28] — 2026-12-12
+
+### Added
+
+- "Address bar on each pane" setting for split view (on by default). Off, the panes have no
+  bars of their own, Zia's or Zen's, and the window's one address bar follows the pane you're
+  in, as without Zia.
+
 ## [2.122.27] — 2026-12-12
 
 ### Fixed
