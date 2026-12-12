@@ -4,6 +4,14 @@ Every release of Zia, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.122.27] — 2026-12-12
+
+### Fixed
+
+- Split view with Zen's top toolbar: the bookmarks toolbar has its own strip above the panes
+  again, rather than being drawn over the top panes' bars where it couldn't be clicked. In
+  compact mode it shows when you reach the top of the window, as Zen's hidden toolbar does.
+
 ## [2.122.26] — 2026-12-11
 
 ### Fixed
