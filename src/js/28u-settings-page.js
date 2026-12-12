@@ -126,6 +126,7 @@
     "zia.newtab.search-engine": ["Search page in new tabs", "Your search engine's page, unless an extension has its own. Off: Zen's new tab page."],
     "zia.newtab.focus-address-bar": ["New tabs start in the address bar", "Ready to type."],
     "zia.swipe.dia-arrow": ["Swipe arrow", "Dia's round arrow when swiping back or forward. Hold it to list the pages."],
+    "zia.split.pane-bars": ["Address bar on each pane", "In split view. Off: one address bar, for the pane you're in."],
     "zia.split.drop-cards": ["Split drop cards", "When dragging a tab onto the page to split it. Off: Zen's."],
     "zia.pdf.dia-style": ["Zia PDF viewer", "Reopen a PDF to see it."],
     "zia.status-bar": ["Link previews", "Shows where a link goes, at the foot of the page, as you hover it."],
