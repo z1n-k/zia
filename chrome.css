@@ -5939,6 +5939,44 @@ findbar {
     --zen-toolbar-height: 0px !important;
   }
 
+  /* The bookmarks toolbar, shown with Zen's top toolbar, keeps its own strip above the panes,
+     as it has without Zia: only the toolbar's own row goes (each pane's bar stands in for
+     it). It was drawn over the top panes' bars, and couldn't be clicked (Discord). In compact
+     mode it stays hidden until the top of the window is reached for, then sits over the
+     panes' tops as Zen's hidden toolbar does. */
+  &:not([zen-single-toolbar="true"]) #PersonalToolbar:not([collapsed="true"]) {
+    pointer-events: auto !important;
+    -moz-window-dragging: no-drag !important;
+  }
+
+  &:not([zen-single-toolbar="true"], [zen-compact-mode="true"]) #zen-appcontent-navbar-wrapper:has(#PersonalToolbar:not([collapsed="true"])) {
+    height: auto !important;
+  }
+
+  &[zen-compact-mode="true"]:not([zen-single-toolbar="true"]) {
+    /* (the flattened toolbar has nothing to point at: a thin strip along the window's top
+       edge, above the panes, is what Zen's hidden toolbar wakes to) */
+    & #zen-appcontent-navbar-wrapper:has(#PersonalToolbar:not([collapsed="true"]))::before {
+      content: "";
+      position: absolute;
+      inset: -6px 0 auto 0;
+      height: 6px;
+      pointer-events: auto;
+    }
+
+    & #zen-appcontent-navbar-wrapper:not([zen-has-hover], [has-popup-menu], [zen-compact-mode-active]) #PersonalToolbar {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    & #zen-appcontent-navbar-wrapper:is([zen-has-hover], [has-popup-menu], [zen-compact-mode-active]) #PersonalToolbar {
+      position: relative;
+      z-index: 5;
+      background-color: var(--zia-split-backdrop) !important;
+      border-radius: var(--zia-card-radius) var(--zia-card-radius) 0 0;
+    }
+  }
+
   /* The toolbar's empty strip still sat, unseen, over the top of each
      pane's own toolbar, taking its clicks (and dragging the window) */
   & :is(#zen-appcontent-navbar-wrapper, #zen-appcontent-navbar-container, #nav-bar, #nav-bar-customization-target, #urlbar-container) {
