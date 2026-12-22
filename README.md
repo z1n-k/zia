@@ -18,6 +18,9 @@ A [Sine](https://github.com/CosmoCreeper/Sine) mod that reshapes Zen Browser fro
 
 </div>
 
+> [!IMPORTANT]
+> **Zia is no longer maintained.** v2.122.28 is the last release. It still installs and works with the Zen versions it was tested on, but future Zen updates may break it, and there won't be fixes. The code is [MIT licensed](LICENSE), so you're welcome to fork it.
+
 ![Zia](https://raw.githubusercontent.com/z1n-k/zia/readme-images/hero.webp)
 
 ## Install
@@ -302,7 +305,7 @@ Mostly as defaults, so a value you set yourself in `about:config` is kept. The e
 
 - Zia is tested on macOS, Windows and Linux, and looks its best in dark mode.
 - **Install count:** once a day, Zia downloads a tiny file from this repository so GitHub can count how many use it. Nothing about you or your browsing is sent, and there's no ID. Turn it off with **Count this install** in Zia Settings.
-- Other mods may conflict. If something looks off, turn them off and add them back one at a time, or [open an issue](https://github.com/z1n-k/zia/issues).
+- Other mods may conflict. If something looks off, turn them off and add them back one at a time.
 
 <details>
 <summary>Animations not moving?</summary>
