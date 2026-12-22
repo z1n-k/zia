@@ -74,6 +74,7 @@ user_pref("app.update.auto", false);
 user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("toolkit.telemetry.enabled", false);
 user_pref("zen.welcome-screen.seen", true);
+user_pref("zen.developer-mode.show-callout", false);
 user_pref("zia.welcome.show", false);
 user_pref("zia.install-count", false);
 PREFS
